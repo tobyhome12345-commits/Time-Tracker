@@ -2,10 +2,10 @@ import { useEffect, useRef, useState } from 'react';
 import { App as CapApp } from '@capacitor/app';
 import { TabBar, type TabId } from './components/TabBar';
 import { Toaster } from './components/toast';
-import { flush, isLoaded, unlockBadges, useAppData } from './data/store';
+import { flush, isLoaded, revokeBadges, unlockBadges, useAppData } from './data/store';
 import { useDerived } from './logic/useProgress';
 import { STAGES } from './logic/progress';
-import { earnedKeys, FAMILIES, TIERS } from './logic/badges';
+import { earnedKeys, FAMILIES, staleKeys, TIERS } from './logic/badges';
 import { showToast } from './components/toast';
 import { celebrate } from './native/platform';
 import { PipScreen } from './screens/PipScreen';
@@ -53,6 +53,7 @@ export function App() {
       msgs.push(`🥺 Pip dropped to level ${lvl}. Win it back outside!`);
     }
     prev.current = cur;
+    revokeBadges(staleKeys(badges, data.badges)); // a fixed/deleted log takes its badge with it
     const fresh = earnedKeys(badges).filter((k) => !data.badges[k]);
     if (fresh.length) {
       unlockBadges(fresh);

@@ -212,6 +212,16 @@ export function setRestDay(key: string, on: boolean): boolean {
   return true;
 }
 
+/** Remove unlocks the logs no longer support (after a log was fixed or deleted). */
+export function revokeBadges(ids: string[]) {
+  if (!ids.length) return;
+  setState((s) => {
+    const badges = { ...s.badges };
+    for (const id of ids) delete badges[id];
+    return { ...s, badges };
+  });
+}
+
 export function unlockBadges(ids: string[], at = Date.now()) {
   if (!ids.length) return;
   setState((s) => {

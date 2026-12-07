@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { computeMetrics, earnedKeys, evaluateFamilies, evaluateFamily, FAMILIES, MAX_TIER, storedTier, tierFor, TIERS, type BadgeCtx } from '../src/logic/badges';
+import { computeMetrics, earnedKeys, evaluateFamilies, evaluateFamily, FAMILIES, MAX_TIER, staleKeys, tierFor, TIERS, type BadgeCtx } from '../src/logic/badges';
 import { buildLedger } from '../src/logic/xp';
 import { dailyTotals } from '../src/logic/time';
 import { emptyData, type AppData, type Entry } from '../src/data/types';
@@ -69,17 +69,13 @@ describe('tier evaluation', () => {
     expect(earnedKeys(results)).toEqual(['streak:1', 'streak:2']);
   });
 
-  it('next goal starts from the highest tier ever earned', () => {
-    const r = evaluateFamily(streak, 2, 3); // value dropped below Bronze, but Gold was earned before
-    expect(r.tier).toBe(3);
-    expect(r.next?.tier.name).toBe('Platinum');
-    expect(r.next?.threshold).toBe(30);
-    expect(r.fraction).toBe(0);
-  });
-
-  it('stored tiers are kept forever', () => {
-    expect(storedTier({ 'streak:1': 1, 'streak:2': 2 }, 'streak')).toBe(2);
-    expect(storedTier({}, 'streak')).toBe(0);
+  it('removes unlocks the logs no longer support (a fixed/deleted log)', () => {
+    const early = FAMILIES.find((f) => f.id === 'early-bird')!;
+    // Early Bird Bronze was unlocked by a 7:30am log that was later fixed to 7:30pm → value 0
+    const results = [evaluateFamily(early, 0), evaluateFamily(streak, 8)];
+    const unlocked = { 'early-bird:1': 1, 'streak:1': 1, 'streak:2': 2, 'first-log': 3 };
+    expect(staleKeys(results, unlocked)).toEqual(['early-bird:1']);
+    expect(results[0]).toMatchObject({ tier: 0, next: { threshold: 1 } });
   });
 });
 

@@ -152,9 +152,10 @@ export function tierFor(thresholds: readonly number[], value: number): number {
   return t;
 }
 
-/** `minTier`: highest tier ever unlocked (tiers are kept forever, even if the value later drops). */
-export function evaluateFamily(family: BadgeFamily, value: number, minTier = 0): FamilyResult {
-  const tier = Math.max(tierFor(family.thresholds, value), minTier);
+/** Tiers always follow the logs. The values (best streak, totals, max level…) never drop by themselves,
+ *  only when a log is fixed or deleted, and then a badge that log gave should go too. */
+export function evaluateFamily(family: BadgeFamily, value: number): FamilyResult {
+  const tier = tierFor(family.thresholds, value);
   const prevThreshold = tier > 0 ? family.thresholds[tier - 1] : 0;
   if (tier >= MAX_TIER) return { family, value, tier, prevThreshold, fraction: 1 };
   const threshold = family.thresholds[tier];
@@ -176,11 +177,14 @@ export function earnedKeys(results: FamilyResult[]): string[] {
   return out;
 }
 
-/** Highest stored tier per family (tiers are kept forever, even if a value somehow dropped). */
-export function storedTier(unlocked: Record<string, number>, id: string): number {
-  let t = 0;
-  for (let n = 1; n <= MAX_TIER; n++) if (unlocked[tierKey(id, n)]) t = n;
-  return t;
+/** Stored "id:tier" unlocks the logs no longer support (e.g. a 7:30am log fixed to 7:30pm). */
+export function staleKeys(results: FamilyResult[], unlocked: Record<string, number>): string[] {
+  const tiers = new Map(results.map((r) => [r.family.id, r.tier]));
+  return Object.keys(unlocked).filter((k) => {
+    const [id, t] = k.split(':');
+    const tier = tiers.get(id);
+    return tier !== undefined && Number(t) > tier;
+  });
 }
 
 export function fmtValue(family: BadgeFamily, v: number): string {

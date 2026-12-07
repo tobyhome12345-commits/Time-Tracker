@@ -1,22 +1,15 @@
 import { useState } from 'react';
 import { Sheet } from '../components/Sheet';
-import { evaluateFamily, fmtValue, MAX_TIER, storedTier, tierKey, TIERS, type FamilyResult } from '../logic/badges';
+import { fmtValue, MAX_TIER, tierKey, TIERS, type FamilyResult } from '../logic/badges';
 import { tap } from '../native/platform';
 
-/** Tier actually shown: the higher of what the data says now and what was ever unlocked. */
-function shownTier(r: FamilyResult, unlocked: Record<string, number>) {
-  return Math.max(r.tier, storedTier(unlocked, r.family.id));
-}
-
-export function BadgeCase({ results: raw, unlocked }: { results: FamilyResult[]; unlocked: Record<string, number> }) {
+export function BadgeCase({ results, unlocked }: { results: FamilyResult[]; unlocked: Record<string, number> }) {
   const [open, setOpen] = useState<FamilyResult | null>(null);
-  // Next goals start from the highest tier ever earned.
-  const results = raw.map((r) => evaluateFamily(r.family, r.value, storedTier(unlocked, r.family.id)));
-  const counts = TIERS.map((t) => results.filter((r) => shownTier(r, unlocked) >= t.n).length);
-  const medals = results.reduce((a, r) => a + shownTier(r, unlocked), 0);
+  const counts = TIERS.map((t) => results.filter((r) => r.tier >= t.n).length);
+  const medals = results.reduce((a, r) => a + r.tier, 0);
   const sorted = results.slice().sort((a, b) => {
-    const ta = shownTier(a, unlocked);
-    const tb = shownTier(b, unlocked);
+    const ta = a.tier;
+    const tb = b.tier;
     if ((ta >= MAX_TIER) !== (tb >= MAX_TIER)) return ta >= MAX_TIER ? 1 : -1; // maxed last
     return b.fraction - a.fraction || tb - ta;
   });
@@ -50,7 +43,7 @@ export function BadgeCase({ results: raw, unlocked }: { results: FamilyResult[];
           <BadgeCard
             key={r.family.id}
             r={r}
-            tier={shownTier(r, unlocked)}
+            tier={r.tier}
             onOpen={() => {
               tap();
               setOpen(r);
@@ -106,7 +99,7 @@ function BadgeCard({ r, tier, onOpen }: { r: FamilyResult; tier: number; onOpen:
 
 function BadgeSheet({ r, unlocked, onClose }: { r: FamilyResult; unlocked: Record<string, number>; onClose: () => void }) {
   const f = r.family;
-  const tier = shownTier(r, unlocked);
+  const tier = r.tier;
   const cur = tier > 0 ? TIERS[tier - 1] : null;
   return (
     <Sheet title={`${f.emoji} ${f.name}`} onClose={onClose}>
@@ -152,7 +145,7 @@ function BadgeSheet({ r, unlocked, onClose }: { r: FamilyResult; unlocked: Recor
           );
         })}
       </ol>
-      <p className="settings-note">Every tier you earn is yours forever. The bar starts again from empty for the next one 💪</p>
+      <p className="settings-note">Badges come from your logs. Breaking a streak or losing XP never takes one away, but fixing or deleting a wrong log does. The bar starts again from empty for each new tier 💪</p>
     </Sheet>
   );
 }
