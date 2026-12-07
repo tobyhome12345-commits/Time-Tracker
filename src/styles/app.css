@@ -825,7 +825,7 @@
 .readout-day {
   font-weight: 850;
   font-size: 14px;
-  white-space: nowrap;
+  overflow-wrap: anywhere; /* long holiday names wrap instead of running off-screen */
 }
 
 .readout-vals {
@@ -851,6 +851,7 @@
 }
 
 .readout-open {
+  flex: none;
   display: inline-flex;
   align-items: center;
   gap: 2px;
