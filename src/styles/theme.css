@@ -11,18 +11,19 @@
   overflow: hidden;
 }
 
-/* A diagonal band of light, brightest in the middle (follows the accent colour). */
+/* A tighter diagonal band of light through the middle (follows the accent colour), with
+   dark space either side so it reads as a glow, not a full-screen gradient. */
 .bg-glow::before {
   content: '';
   position: absolute;
   left: 50%;
-  top: 40%;
-  width: 200vmax;
-  height: 90vmax;
+  top: 44%;
+  width: 135vmax;
+  height: 42vmax;
   transform: translate(-50%, -50%) rotate(-38deg);
   background:
-    radial-gradient(closest-side at 58% 50%, color-mix(in oklab, #ffb45c var(--glow-b), transparent), transparent 46%),
-    radial-gradient(closest-side, color-mix(in oklab, var(--accent) var(--glow-a), transparent), color-mix(in oklab, var(--accent) calc(var(--glow-a) * 0.35), transparent) 55%, transparent 100%);
+    radial-gradient(closest-side at 56% 50%, color-mix(in oklab, #ffb45c var(--glow-b), transparent), transparent 40%),
+    radial-gradient(closest-side, color-mix(in oklab, var(--accent) var(--glow-a), transparent), color-mix(in oklab, var(--accent) calc(var(--glow-a) * 0.4), transparent) 50%, transparent 85%);
 }
 
 /* Fine grain so the glow looks like light on a real surface, not a flat gradient. */
