@@ -25,7 +25,7 @@
 
 
 .log-btn-outside {
-  background: var(--outside-solid);
+  background: var(--active-solid);
 }
 
 .log-btn-wide {
@@ -63,7 +63,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.22);
 }
 
@@ -151,7 +151,7 @@
   grid-column: 1 / -1;
   margin: 4px 0 0;
   padding: 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   font-weight: 750;
   font-size: 15px;
@@ -224,7 +224,7 @@
   width: 100%;
   padding: 10px;
   text-align: left;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   transition: background 0.15s;
 }
 
@@ -237,13 +237,13 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   font-size: 22px;
   flex: none;
 }
 
 .entry-icon {
-  background: var(--outside-soft);
+  background: var(--active-soft);
 }
 
 
@@ -279,11 +279,11 @@
   font-weight: 900;
   font-size: 16px;
   padding: 4px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 
 .entry-dur {
-  background: var(--outside-soft);
+  background: var(--active-soft);
 }
 
 
@@ -302,7 +302,7 @@
   justify-content: center;
   gap: 8px;
   min-height: 56px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   font-size: 17px;
   font-weight: 850;
   background: var(--surface-2);
@@ -317,8 +317,8 @@
 
 
 .kind-outside[aria-checked='true'] {
-  background: var(--outside-soft);
-  border-color: var(--outside);
+  background: var(--active-soft);
+  border-color: var(--active);
   color: var(--text);
 }
 
@@ -334,7 +334,7 @@
   align-items: center;
   justify-content: space-between;
   background: var(--surface-2);
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   padding: 6px;
 }
 
@@ -343,7 +343,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -396,7 +396,7 @@
 }
 
 .log-save {
-  background: var(--outside-solid);
+  background: var(--active-solid);
   color: #fff;
 }
 
@@ -425,7 +425,7 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   font-size: 22px;
   flex: none;
@@ -438,7 +438,7 @@
 }
 
 .timer-start {
-  --k: var(--outside);
+  --k: var(--active);
   border: 2px solid var(--k);
   color: var(--text);
   background: color-mix(in oklab, var(--k) 10%, var(--surface));
@@ -451,8 +451,8 @@
 
 
 .timer-running {
-  --k: var(--outside);
-  --k-solid: var(--outside-solid);
+  --k: var(--active);
+  --k-solid: var(--active-solid);
   background: linear-gradient(160deg, color-mix(in oklab, var(--k) 20%, var(--surface)), var(--surface) 70%);
   border: 2px solid color-mix(in oklab, var(--k) 55%, transparent);
   display: flex;
@@ -468,7 +468,7 @@
   font-weight: 850;
   font-size: 14px;
   padding: 6px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -494,7 +494,7 @@
   place-items: center;
   width: 40px;
   height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   color: var(--text-2);
 }
 
@@ -517,7 +517,7 @@
 .timer-warn {
   margin: 0 0 10px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: color-mix(in oklab, var(--danger) 12%, var(--surface));
   color: var(--danger);
   font-weight: 750;
@@ -552,13 +552,13 @@
   gap: 8px;
   min-height: 44px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   background: var(--k);
   color: #fff;
   font-weight: 850;
   font-size: 16px;
   box-shadow: var(--shadow);
-  --k: var(--outside-solid);
+  --k: var(--active-solid);
 }
 
 
@@ -631,7 +631,7 @@
   display: flex;
   gap: 2px;
   height: 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   overflow: hidden;
 }
 
@@ -686,7 +686,7 @@
   font-weight: 850;
   font-size: 15px;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
 }
 
 .delta.is-good .delta-val {
@@ -787,7 +787,7 @@
 }
 
 .dc-goal line {
-  stroke: var(--outside);
+  stroke: var(--active);
   stroke-width: 1.5;
   opacity: 0.7;
 }
@@ -818,7 +818,7 @@
   gap: 12px;
   margin: 8px 4px 0;
   padding: 10px 6px 10px 14px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
@@ -857,7 +857,7 @@
   gap: 2px;
   min-height: 40px;
   padding: 0 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-weight: 850;
   font-size: 14px;
   color: var(--accent-strong);
@@ -918,7 +918,7 @@
   place-items: center;
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   font-size: 26px;
   flex: none;
@@ -1045,12 +1045,12 @@
 .wd-fill {
   width: 100%;
   border-radius: 4px 4px 0 0;
-  background: color-mix(in oklab, var(--outside) 45%, var(--surface));
+  background: color-mix(in oklab, var(--active) 45%, var(--surface));
   min-height: 2px;
 }
 
 .wd-fill.is-top {
-  background: var(--outside);
+  background: var(--active);
 }
 
 .wd-day {
@@ -1071,7 +1071,7 @@
   flex-direction: column;
   align-items: center;
   padding: 12px 6px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
 }
 
@@ -1095,7 +1095,7 @@
 :root {
   --pip-body: color-mix(in oklab, var(--accent) 48%, #fff4dc);
   --pip-shade: color-mix(in oklab, var(--accent) 78%, #10261a);
-  --pip-shadow: rgba(16, 32, 22, 0.1);
+  --pip-shadow: rgba(0, 0, 0, 0.14);
 }
 
 :root[data-theme='dark'] {
@@ -1163,7 +1163,7 @@
   stroke: var(--surface-3) !important;
 }
 
-.pip-locked ellipse:first-child {
+.pip-locked .pip-ground {
   fill: transparent !important;
 }
 
@@ -1224,7 +1224,7 @@
   position: relative;
   display: inline-block;
   padding: 10px 14px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--surface-2);
   font-weight: 800;
   font-size: 15px;
@@ -1276,7 +1276,7 @@
   display: inline-flex;
   align-items: center;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   background: var(--accent);
   color: var(--accent-ink);
   font-weight: 900;
@@ -1429,7 +1429,7 @@
 }
 
 .dot-win {
-  background: var(--outside);
+  background: var(--active);
 }
 
 .dot-goal {
@@ -1469,7 +1469,7 @@
 }
 
 .day-dot.is-win {
-  background: var(--outside);
+  background: var(--active);
 }
 
 .day-dot.is-goal {
@@ -1502,7 +1502,7 @@
   text-align: center;
   gap: 3px;
   padding: 12px 6px;
-  border-radius: 18px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -1549,7 +1549,7 @@
 .badge-prog {
   width: 70%;
   height: 5px;
-  border-radius: 99px;
+  border-radius: var(--radius-xs);
   background: var(--surface-2);
   overflow: hidden;
   margin-top: 4px;
@@ -1559,7 +1559,7 @@
   display: block;
   height: 100%;
   background: var(--accent);
-  border-radius: 99px;
+  border-radius: var(--radius-xs);
 }
 
 .evo-intro {
@@ -1580,7 +1580,7 @@
   flex-direction: column;
   align-items: center;
   padding: 10px 4px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   border: 2px solid transparent;
   text-align: center;
@@ -1645,7 +1645,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--surface-2);
   font-size: 19px;
   flex: none;
@@ -1678,7 +1678,7 @@
   align-items: center;
   gap: 4px;
   background: var(--surface-2);
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
   padding: 4px;
 }
 
@@ -1687,7 +1687,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }
@@ -1782,7 +1782,7 @@
 
 .accent-preview {
   height: 96px;
-  border-radius: 20px;
+  border-radius: var(--radius);
   display: grid;
   place-items: center;
   margin-top: 4px;
@@ -1790,7 +1790,7 @@
 
 .accent-preview span {
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: rgba(255, 255, 255, 0.85);
   color: #111;
   font-weight: 900;
@@ -1803,7 +1803,7 @@
   appearance: none;
   width: 100%;
   height: 22px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   outline: none;
 }
 
@@ -1835,7 +1835,7 @@
   align-items: center;
   gap: 6px;
   padding: 7px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-weight: 750;
   font-size: 14.5px;
   background: var(--surface);
@@ -1861,7 +1861,7 @@
 }
 
 .ring.is-done .ring-seg {
-  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--outside) 60%, transparent));
+  filter: drop-shadow(0 0 6px color-mix(in oklab, var(--active) 60%, transparent));
 }
 
 .ring-extra {
@@ -1903,7 +1903,7 @@
   margin-top: 6px;
   align-self: flex-start;
   padding: 5px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   font-size: 13.5px;
   font-weight: 850;
   color: var(--bad-ink);
@@ -1951,7 +1951,7 @@
 .rest-link {
   margin: 4px auto 0;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   font-size: 14px;
   font-weight: 750;
   color: var(--text-2);
@@ -1971,7 +1971,7 @@
 }
 
 .timer-pill {
-  --k: var(--outside-solid);
+  --k: var(--active-solid);
 }
 
 /* challenge */
@@ -1984,7 +1984,7 @@
 }
 
 .challenge-card.is-done {
-  background: linear-gradient(150deg, color-mix(in oklab, var(--outside) 18%, var(--surface)), var(--surface) 70%);
+  background: linear-gradient(150deg, color-mix(in oklab, var(--active) 18%, var(--surface)), var(--surface) 70%);
 }
 
 .challenge-card.is-upcoming {
@@ -2002,7 +2002,7 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  border-radius: 16px;
+  border-radius: var(--radius-sm);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
   font-size: 26px;
@@ -2038,7 +2038,7 @@
 .challenge-xp {
   flex: none;
   padding: 4px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-size: 13px;
   font-weight: 900;
   background: var(--surface);
@@ -2046,7 +2046,7 @@
 }
 
 .challenge-xp.is-won {
-  background: var(--outside-solid);
+  background: var(--active-solid);
   color: #fff;
   border-color: transparent;
 }
@@ -2122,7 +2122,7 @@
 
 .day-dot.is-today {
   background: transparent;
-  box-shadow: inset 0 0 0 2px var(--outside);
+  box-shadow: inset 0 0 0 2px var(--active);
 }
 
 .link-btn {
@@ -2265,10 +2265,10 @@
   display: inline-block;
   margin-left: 6px;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-size: 11.5px;
   font-weight: 900;
-  background: var(--outside-solid);
+  background: var(--active-solid);
   color: #fff;
   vertical-align: 2px;
 }
@@ -2310,7 +2310,7 @@
 }
 
 .dc-bar-hit {
-  fill: var(--outside);
+  fill: var(--active);
 }
 
 .dc-bar-miss {
@@ -2318,8 +2318,8 @@
 }
 
 .dc-bar-today {
-  fill: color-mix(in oklab, var(--outside) 45%, var(--surface));
-  stroke: var(--outside);
+  fill: color-mix(in oklab, var(--active) 45%, var(--surface));
+  stroke: var(--active);
   stroke-width: 1.5;
   stroke-dasharray: 3 2;
 }
@@ -2393,7 +2393,7 @@
 .cal-day {
   position: relative;
   aspect-ratio: 1;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2412,23 +2412,23 @@
 
 .cal-day.lvl-1,
 .cal-swatch.lvl-1 {
-  background: color-mix(in oklab, var(--outside) 22%, var(--surface));
+  background: color-mix(in oklab, var(--active) 22%, var(--surface));
 }
 
 .cal-day.lvl-2,
 .cal-swatch.lvl-2 {
-  background: color-mix(in oklab, var(--outside) 45%, var(--surface));
+  background: color-mix(in oklab, var(--active) 45%, var(--surface));
 }
 
 .cal-day.lvl-3,
 .cal-swatch.lvl-3 {
-  background: color-mix(in oklab, var(--outside) 80%, var(--surface));
+  background: color-mix(in oklab, var(--active) 80%, var(--surface));
   color: #fff;
 }
 
 .cal-day.lvl-4,
 .cal-swatch.lvl-4 {
-  background: color-mix(in oklab, var(--outside) 70%, #0b3d1c);
+  background: color-mix(in oklab, var(--active) 70%, #5a1d06);
   color: #fff;
 }
 
@@ -2661,7 +2661,7 @@
   align-items: center;
   gap: 3px;
   padding: 2px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-xs);
   font-size: 12px;
   font-weight: 900;
   white-space: nowrap;
@@ -2750,7 +2750,7 @@
   align-items: center;
   gap: 6px;
   padding: 14px 10px 12px;
-  border-radius: 20px;
+  border-radius: var(--radius);
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
@@ -2838,7 +2838,7 @@
   align-items: center;
   gap: 12px;
   padding: 10px 4px;
-  border-radius: 14px;
+  border-radius: var(--radius-sm);
 }
 
 .tier-row + .tier-row {

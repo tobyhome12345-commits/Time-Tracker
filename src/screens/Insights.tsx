@@ -41,12 +41,12 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
       </div>
 
       {ins.totalMinutes === 0 ? (
-        <div className="card empty">Log some outdoor time and your insights will appear here ✨</div>
+        <div className="card empty">Log some active time and your insights will appear here ✨</div>
       ) : (
         <>
           <div className="grid-2">
             <section className="card stat-tile">
-              <div className="stat-label">🌳 Average</div>
+              <div className="stat-label">⚡ Average</div>
               <div className="stat-value tnum">{fmtDur(ins.avg)}</div>
               <div className="stat-sub">per day</div>
             </section>
@@ -64,7 +64,7 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
               <VsBar emoji="🎉" label="Weekends" value={ins.weekendAvg} max={Math.max(ins.weekdayAvg, ins.weekendAvg)} />
             </div>
             <p className="muted card-sub" style={{ marginBottom: 0 }}>
-              Average outside time per day
+              Average active time per day
             </p>
           </section>
 
@@ -76,7 +76,7 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
               <span className="insight-main">
                 <span className="insight-kicker">Best day</span>
                 <span className="insight-title">{new Date(ins.bestDay.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
-                <span className="insight-sub tnum">{fmtDur(ins.bestDay.minutes)} outside</span>
+                <span className="insight-sub tnum">{fmtDur(ins.bestDay.minutes)} active</span>
               </span>
               <ChevronRight size={20} className="faint" />
             </button>
@@ -92,9 +92,9 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
             )}
             {ins.longest && (
               <section className="card stat-tile">
-                <div className="stat-label">⏱️ Longest outing</div>
+                <div className="stat-label">⏱️ Longest session</div>
                 <div className="stat-value tnum">{fmtDur(ins.longest.minutes)}</div>
-                <div className="stat-sub">{findCategory(ins.longest.category)?.label ?? 'Outside'}</div>
+                <div className="stat-sub">{findCategory(ins.longest.category)?.label ?? 'Active'}</div>
               </section>
             )}
           </div>
@@ -103,9 +103,9 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
 
           {ins.topWeekday !== null && (
             <section className="card">
-              <h2 className="card-title">Most outdoorsy day</h2>
+              <h2 className="card-title">Most active day</h2>
               <p className="muted card-sub">
-                <b className="text-strong">{WEEKDAYS_LONG[ins.topWeekday]}s</b>, with {fmtDur(ins.weekday[ins.topWeekday])} outside on average 🌞
+                <b className="text-strong">{WEEKDAYS_LONG[ins.topWeekday]}s</b>, with {fmtDur(ins.weekday[ins.topWeekday])} active on average 🔥
               </p>
               <WeekdayBars values={ins.weekday} top={ins.topWeekday} />
             </section>
@@ -113,7 +113,7 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
 
           {podTotal > 0 && (
             <section className="card">
-              <h2 className="card-title">When you head outside</h2>
+              <h2 className="card-title">When you get active</h2>
               <div className="pod-grid">
                 {(
                   [
@@ -134,7 +134,7 @@ export function InsightsView({ entries, map, ledger, onOpenDay }: { entries: Ent
             </section>
           )}
 
-          <p className="about">🌳 {fmtDur(ins.totalMinutes)} outside in this period. Nice one!</p>
+          <p className="about">⚡ {fmtDur(ins.totalMinutes)} of active time in this period. Nice one!</p>
         </>
       )}
     </div>
@@ -148,7 +148,7 @@ function VsBar({ emoji, label, value, max }: { emoji: string; label: string; val
         <span aria-hidden>{emoji}</span> {label}
       </span>
       <span className="hbar-track">
-        <span className="hbar-fill" style={{ width: `${max ? Math.max(2, (value / max) * 100) : 0}%`, background: 'var(--outside)' }} />
+        <span className="hbar-fill" style={{ width: `${max ? Math.max(2, (value / max) * 100) : 0}%`, background: 'var(--active)' }} />
       </span>
       <span className="hbar-val tnum">{fmtDur(value)}</span>
     </div>
@@ -168,10 +168,10 @@ function CategoryCard({ cats }: { cats: CategoryStat[] }) {
           return (
             <li key={c.id || 'none'} className="hbar-row">
               <span className="hbar-label">
-                <span aria-hidden>{cat?.emoji ?? '🌳'}</span> {cat?.label ?? 'Just outside'}
+                <span aria-hidden>{cat?.emoji ?? '⚡'}</span> {cat?.label ?? 'Just active'}
               </span>
               <span className="hbar-track">
-                <span className="hbar-fill" style={{ width: `${Math.max(2, (c.minutes / max) * 100)}%`, background: 'var(--outside)' }} />
+                <span className="hbar-fill" style={{ width: `${Math.max(2, (c.minutes / max) * 100)}%`, background: 'var(--active)' }} />
               </span>
               <span className="hbar-val tnum">
                 {fmtDur(c.minutes)}
@@ -192,7 +192,7 @@ function WeekdayBars({ values, top }: { values: number[]; top: number }) {
   return (
     <div className="wd-bars" role="list">
       {values.map((v, i) => (
-        <div key={i} className="wd-col" role="listitem" aria-label={`${WEEKDAYS_LONG[i]}: ${fmtDur(v)} outside on average`}>
+        <div key={i} className="wd-col" role="listitem" aria-label={`${WEEKDAYS_LONG[i]}: ${fmtDur(v)} active on average`}>
           <span className="wd-val tnum">{v >= 1 ? fmtDur(v) : ''}</span>
           <span className="wd-track">
             <span className={`wd-fill${i === top ? ' is-top' : ''}`} style={{ height: `${(v / max) * 100}%` }} />

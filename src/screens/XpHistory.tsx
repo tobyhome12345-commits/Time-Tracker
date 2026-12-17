@@ -5,7 +5,7 @@ import { DAY_TYPE_EMOJI, DAY_TYPE_LABEL, XP, type LedgerRow } from '../logic/xp'
 
 /** One line per day: what happened and how much XP it was worth. */
 export function XpHistoryList({ rows }: { rows: LedgerRow[] }) {
-  if (!rows.length) return <div className="empty">Your XP history starts today 🌱</div>;
+  if (!rows.length) return <div className="empty">Your XP history starts today ⚡</div>;
   return (
     <ul className="xp-list">
       {rows.map((r) => (
@@ -90,7 +90,7 @@ export function XpRulesSheet({ onClose }: { onClose: () => void }) {
         <h3>🎯 Your daily target</h3>
         <ul>
           <li>
-            📚 School days (Mon–Fri): <b>{fmtDur(t.weekday)}</b> outside
+            📚 School days (Mon–Fri): <b>{fmtDur(t.weekday)}</b> active
           </li>
           <li>
             🎉 Weekends: <b>{fmtDur(t.weekend)}</b>
@@ -120,7 +120,7 @@ export function XpRulesSheet({ onClose }: { onClose: () => void }) {
             Miss your target and you lose <b>1 XP for every minute short</b> (20m short = −20 XP)
           </li>
           <li>It only happens at midnight, so you’ve got all day to fix it!</li>
-          <li>Lose enough and Pip can drop a level 🥺</li>
+          <li>Lose enough and Sparky can drop a level 🥺</li>
         </ul>
         <h3>😴 Rest days</h3>
         <ul>

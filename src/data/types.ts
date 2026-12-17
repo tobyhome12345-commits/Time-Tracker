@@ -1,4 +1,4 @@
-/** One outdoor session. */
+/** One activity session. */
 export interface Entry {
   id: string;
   /** Start time, epoch ms (local clock). Counts toward the day(s) it overlaps. */
@@ -24,7 +24,7 @@ export interface Settings {
   accent: string;
 }
 
-/** Daily outside targets in minutes. */
+/** Daily active-time targets in minutes. */
 export interface Targets {
   weekday: number;
   weekend: number;
@@ -66,7 +66,7 @@ export const DEFAULT_TARGETS: Targets = { weekday: 60, weekend: 120, holiday: 12
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
-  accent: '#16a34a',
+  accent: '#ea580c',
 };
 
 export function emptyData(today: string): AppData {

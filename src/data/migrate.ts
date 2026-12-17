@@ -32,11 +32,15 @@ export function normalizeEntry(raw: unknown): Entry | null {
   return e;
 }
 
+const OLD_DEFAULT_ACCENT = '#16a34a';
+
 function normalizeSettings(raw: unknown): Settings {
   const d = structuredClone(DEFAULT_SETTINGS);
   if (!isObj(raw)) return d;
   if (raw.theme === 'light' || raw.theme === 'dark' || raw.theme === 'system') d.theme = raw.theme;
   if (typeof raw.accent === 'string' && HEX.test(raw.accent)) d.accent = raw.accent.toLowerCase();
+  // The old Touch Grass default green becomes the new Get Moving default orange.
+  if (d.accent === OLD_DEFAULT_ACCENT) d.accent = DEFAULT_SETTINGS.accent;
   return d;
 }
 
@@ -124,7 +128,7 @@ export function normalizeData(raw: unknown, now = Date.now()): AppData {
   return data;
 }
 
-/** Quick check used by import: does this look like a Touch Grass backup at all? */
+/** Quick check used by import: does this look like a Get Moving (or older Touch Grass) backup at all? */
 export function looksLikeBackup(raw: unknown): boolean {
-  return isObj(raw) && Array.isArray(raw.entries) && (raw.app === 'touch-grass' || 'settings' in raw || 'targetHistory' in raw);
+  return isObj(raw) && Array.isArray(raw.entries) && (raw.app === 'get-moving' || raw.app === 'touch-grass' || 'settings' in raw || 'targetHistory' in raw);
 }

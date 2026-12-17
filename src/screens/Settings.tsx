@@ -206,7 +206,7 @@ export function SettingsScreen() {
         </section>
 
         <p className="about">
-          🌱 Touch Grass v{__APP_VERSION__}
+          ⚡ Get Moving v{__APP_VERSION__}
           <br />
           Works offline · No accounts · No ads
         </p>
@@ -250,7 +250,7 @@ export function SettingsScreen() {
 
       {confirmReset && (
         <Sheet title="Delete all logs?" onClose={() => setConfirmReset(false)}>
-          <p className="import-summary">This removes all {entries.length} logs, XP, badges and Pip’s progress. Your targets, holidays and colours stay. This can’t be undone, so export a backup first if you might want them back.</p>
+          <p className="import-summary">This removes all {entries.length} logs, XP, badges and Sparky’s progress. Your targets, holidays and colours stay. This can’t be undone, so export a backup first if you might want them back.</p>
           <div className="stack" style={{ gap: 10, marginTop: 14 }}>
             <button className="btn btn-soft btn-block" onClick={() => void onExport()}>
               <Download size={18} /> Export a backup first

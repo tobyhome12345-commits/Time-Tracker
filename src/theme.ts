@@ -16,7 +16,7 @@ export function applyTheme(settings: Pick<Settings, 'theme' | 'accent'>): 'light
   root.style.setProperty('--accent', settings.accent);
   root.style.setProperty('--accent-ink', bestInk(settings.accent));
   const bg = getComputedStyle(root).getPropertyValue('--bg').trim();
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || (theme === 'dark' ? '#0d1310' : '#f3f6f1'));
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', bg || (theme === 'dark' ? '#0b0b0c' : '#e9e7e3'));
   setSystemBars(theme === 'dark');
   return theme;
 }
@@ -45,4 +45,4 @@ export function bestInk(bg: string): string {
   return contrast(bg, '#ffffff') >= contrast(bg, '#0b130e') ? '#ffffff' : '#0b130e';
 }
 
-export const ACCENTS = ['#16a34a', '#0ea5e9', '#6366f1', '#a855f7', '#ec4899', '#ef4444', '#f97316', '#eab308', '#14b8a6'];
+export const ACCENTS = ['#ea580c', '#10b981', '#0ea5e9', '#6366f1', '#a855f7', '#ec4899', '#ef4444', '#eab308', '#14b8a6'];

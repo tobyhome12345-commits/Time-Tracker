@@ -123,7 +123,7 @@ export interface Ledger {
 
 /**
  * Build the day-by-day XP ledger from `trackingSince` to today.
- * `totals` = dayKey → outside minutes (from dailyTotals). `wins` = challenge completions.
+ * `totals` = dayKey → active minutes (from dailyTotals). `wins` = challenge completions.
  */
 export function buildLedger(data: AppData, totals: Map<string, number>, now = Date.now(), wins: ChallengeWin[] = []): Ledger {
   const todayKey = dayKey(now);

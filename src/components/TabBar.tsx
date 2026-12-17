@@ -1,12 +1,12 @@
-import { BarChart3, Settings as Cog, Sprout, Sun } from 'lucide-react';
+import { BarChart3, Settings as Cog, Flame, Zap } from 'lucide-react';
 import { tap } from '../native/platform';
 
 export type TabId = 'today' | 'stats' | 'pip' | 'settings';
 
-const TABS: { id: TabId; label: string; Icon: typeof Sun }[] = [
-  { id: 'today', label: 'Today', Icon: Sun },
+const TABS: { id: TabId; label: string; Icon: typeof Zap }[] = [
+  { id: 'today', label: 'Today', Icon: Zap },
   { id: 'stats', label: 'Stats', Icon: BarChart3 },
-  { id: 'pip', label: 'Pip', Icon: Sprout },
+  { id: 'pip', label: 'Sparky', Icon: Flame },
   { id: 'settings', label: 'Settings', Icon: Cog },
 ];
 

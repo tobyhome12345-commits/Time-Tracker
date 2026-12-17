@@ -34,7 +34,7 @@ export function MonthCalendar({ days, selected, onSelect }: { days: DayStat[]; s
               role="gridcell"
               className={`cal-day lvl-${lvl}${d.hit ? ' is-hit' : ''}${d.isToday ? ' is-today' : ''}${d.key === selected ? ' is-selected' : ''}${d.future ? ' is-future' : ''}${d.type === 'holiday' ? ' is-holiday' : ''}`}
               disabled={d.future}
-              aria-label={`${new Date(d.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${fmtDur(d.minutes)} outside of ${fmtDur(d.target)}${d.hit ? ', target hit' : ''}${d.rest ? ', rest day' : ''}${d.type === 'holiday' ? ', holiday' : ''}`}
+              aria-label={`${new Date(d.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${fmtDur(d.minutes)} active of ${fmtDur(d.target)}${d.hit ? ', target hit' : ''}${d.rest ? ', rest day' : ''}${d.type === 'holiday' ? ', holiday' : ''}`}
               aria-pressed={d.key === selected}
               onClick={() => onSelect(d.key)}
             >

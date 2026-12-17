@@ -32,9 +32,27 @@ describe('backup', () => {
     expect(parsed.data.entries.map((e) => e.id)).toEqual(['o']);
   });
 
+  it('Get Moving backups are tagged get-moving, and Touch Grass v2 backups still import', () => {
+    const data = emptyData('2026-11-26');
+    data.entries.push({ id: 'w', start: 1_700_000_000_000, minutes: 30, category: 'dancing', source: 'quick', createdAt: 1, updatedAt: 1 });
+    const backup = makeBackup(data);
+    expect(backup.app).toBe('get-moving');
+    const old = { ...backup, app: 'touch-grass' };
+    expect(parseBackup(JSON.stringify(old)).data.entries[0].category).toBe('dancing');
+  });
+
+  it('the old default green accent becomes the new default orange; picked colours stay', () => {
+    const green = emptyData('2026-11-26');
+    green.settings.accent = '#16a34a';
+    expect(parseBackup(JSON.stringify(green)).data.settings.accent).toBe('#ea580c');
+    const pink = emptyData('2026-11-26');
+    pink.settings.accent = '#ec4899';
+    expect(parseBackup(JSON.stringify(pink)).data.settings.accent).toBe('#ec4899');
+  });
+
   it('rejects files that are not backups', () => {
     expect(() => parseBackup('not json')).toThrow(/not JSON/);
-    expect(() => parseBackup('{"hello":1}')).toThrow(/isn’t a Touch Grass backup/);
+    expect(() => parseBackup('{"hello":1}')).toThrow(/isn’t a Get Moving backup/);
     expect(() => parseBackup('[1,2,3]')).toThrow();
   });
 });

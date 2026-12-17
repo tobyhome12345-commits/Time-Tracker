@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Timer as TimerIcon } from 'lucide-react';
 import { setRestDay, useAppData } from '../data/store';
 import type { Entry } from '../data/types';
-import { findCategory, OUTSIDE_EMOJI } from '../data/categories';
+import { findCategory, ACTIVE_EMOJI } from '../data/categories';
 import { Ring } from '../components/Ring';
 import { Sheet } from '../components/Sheet';
 import { showToast } from '../components/toast';
@@ -11,7 +11,7 @@ import { DAY_TYPE_EMOJI, DAY_TYPE_LABEL, dayInfo, REST_DAYS_PER_WEEK, restDaysLe
 import { useDerived } from '../logic/useProgress';
 import { LogSheet } from './LogSheet';
 import { TimerCard, useNow } from './TimerCard';
-import { PipCard } from './PipCard';
+import { SparkyCard } from './SparkyCard';
 import { ChallengeCard } from './ChallengeCard';
 import { tap } from '../native/platform';
 
@@ -73,9 +73,9 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
       <div className="stack">
         <DayChip info={info} />
         {isToday && data.timer && <TimerCard onEdit={(e) => setSheet({ entry: e })} todayMinutes={saved} target={info.target} rest={info.rest} />}
-        {row && <PipCard ledger={ledger} row={row} level={ledger.level.level} stage={ledger.level.stage} onOpen={onOpenPip} />}
+        {row && <SparkyCard ledger={ledger} row={row} level={ledger.level.level} stage={ledger.level.stage} onOpen={onOpenPip} />}
 
-        <section className="card hero-card" aria-label="Outside time">
+        <section className="card hero-card" aria-label="Active time">
           <div className="hero-ring">
             <Ring minutes={minutes} target={info.target} rest={info.rest} />
           </div>
@@ -83,18 +83,18 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
         </section>
 
         <button
-          className="log-btn log-btn-outside log-btn-wide"
+          className="log-btn log-btn-wide"
           onClick={() => {
             tap();
             setSheet({});
           }}
         >
           <span className="log-btn-emoji" aria-hidden>
-            {OUTSIDE_EMOJI}
+            {ACTIVE_EMOJI}
           </span>
           <span className="log-btn-text">
-            <span className="log-btn-kicker">{isToday ? 'Been outside?' : 'Forgot to log?'}</span>
-            Log outside time
+            <span className="log-btn-kicker">{isToday ? 'Been active?' : 'Forgot to log?'}</span>
+            Log active time
           </span>
           <span className="log-btn-plus">
             <Plus size={22} strokeWidth={3} />
@@ -105,9 +105,9 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
 
         {isToday && <ChallengeCard challenge={challenge} />}
 
-        <h2 className="section-title">{isToday ? 'Today’s outdoor time' : 'Outdoor time'}</h2>
+        <h2 className="section-title">{isToday ? 'Today’s activity' : 'Activity'}</h2>
         {list.length === 0 ? (
-          <div className="card empty">{isToday ? 'Nothing yet. Tap “Log outside time” or start the timer! 🌳' : 'Nothing logged. Forgot? Tap “Log outside time” to add it for this day.'}</div>
+          <div className="card empty">{isToday ? 'Nothing yet. Tap “Log active time” or start the timer! ⚡' : 'Nothing logged. Forgot? Tap “Log active time” to add it for this day.'}</div>
         ) : (
           <ul className="card entry-list" aria-label="Logs">
             {list.map((e) => (
@@ -153,7 +153,7 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
               😴 Yes, make it a rest day
             </button>
             <button className="btn btn-soft btn-block" onClick={() => setRestSheet(false)}>
-              No, I’ll get outside
+              No, I’ll get moving
             </button>
           </div>
         </Sheet>
@@ -238,11 +238,11 @@ export function EntryRow({ e, onClick }: { e: Entry; onClick: () => void }) {
     <li>
       <button className="entry-row" onClick={onClick}>
         <span className="entry-icon" aria-hidden>
-          {cat?.emoji ?? OUTSIDE_EMOJI}
+          {cat?.emoji ?? ACTIVE_EMOJI}
         </span>
         <span className="entry-main">
           <span className="entry-title">
-            {cat?.label ?? 'Outside'}
+            {cat?.label ?? 'Active'}
             {e.source === 'timer' && <TimerIcon size={14} className="entry-timer" aria-label="from timer" />}
           </span>
           <span className="entry-sub">

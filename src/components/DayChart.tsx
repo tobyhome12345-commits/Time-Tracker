@@ -44,7 +44,7 @@ function col(x: number, base: number, w: number, h: number) {
   return `M${x},${base}V${tip + r}Q${x},${tip} ${x + r},${tip}H${x + w - r}Q${x + w},${tip} ${x + w},${tip + r}V${base}Z`;
 }
 
-/** Week chart: one outside bar per day, a target marker per day (higher on weekends/holidays),
+/** Week chart: one active-time bar per day, a target marker per day (higher on weekends/holidays),
  *  ✓ on days the target was hit, and the day's XP under the axis. */
 export function DayChart({ days, selected, onSelect, ariaLabel }: Props) {
   const [wrapRef, width] = useWidth<HTMLDivElement>();
@@ -127,7 +127,7 @@ export function DayChart({ days, selected, onSelect, ariaLabel }: Props) {
             className="dc-hit"
             role="button"
             tabIndex={d.future ? -1 : 0}
-            aria-label={`${new Date(d.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${fmtDur(d.minutes)} outside, target ${fmtDur(d.target)}${d.hit ? ', target hit' : ''}${d.xp !== null ? `, ${d.xp} XP` : ''}`}
+            aria-label={`${new Date(d.ts).toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' })}: ${fmtDur(d.minutes)} active, target ${fmtDur(d.target)}${d.hit ? ', target hit' : ''}${d.xp !== null ? `, ${d.xp} XP` : ''}`}
             aria-pressed={d.key === selected}
             onClick={() => !d.future && onSelect(d.key)}
             onKeyDown={(e) => {

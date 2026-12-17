@@ -122,7 +122,7 @@ export interface Insights {
   bestWeek: { start: number; minutes: number } | null;
   longest: Entry | null;
   categories: CategoryStat[];
-  /** Mon..Sun average outside minutes */
+  /** Mon..Sun average active minutes */
   weekday: number[];
   topWeekday: number | null;
   partOfDay: { morning: number; afternoon: number; evening: number };

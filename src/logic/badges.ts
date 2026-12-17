@@ -30,7 +30,7 @@ export const MAX_TIER = TIERS.length;
 export interface BadgeCtx {
   entries: Entry[];
   ledger: Ledger;
-  /** dayKey → outside minutes */
+  /** dayKey → active minutes */
   map: Map<string, number>;
   wins: ChallengeWin[];
   maxLevel: number;
@@ -108,19 +108,19 @@ const hourOf = (ts: number) => new Date(ts).getHours();
 
 export const FAMILIES: BadgeFamily[] = [
   { id: 'streak', emoji: '🔥', name: 'Streak Master', unit: 'days', thresholds: [3, 7, 14, 30, 60, 100], goal: (n) => `Hit your target ${n} days in a row`, metric: (c) => c.ledger.streak.best },
-  { id: 'hours', emoji: '🌳', name: 'Outdoor Hours', unit: 'h', thresholds: [1, 10, 25, 50, 100, 250], goal: (n) => `Spend ${s(n, 'hour')} outside in total`, metric: (c) => Math.floor((c.totalMinutes / 60) * 10) / 10 },
+  { id: 'hours', emoji: '💪', name: 'Active Hours', unit: 'h', thresholds: [1, 10, 25, 50, 100, 250], goal: (n) => `Get ${s(n, 'hour')} of active time in total`, metric: (c) => Math.floor((c.totalMinutes / 60) * 10) / 10 },
   { id: 'targets', emoji: '🎯', name: 'Target Hitter', unit: 'days', thresholds: [1, 7, 20, 50, 100, 200], goal: (n) => `Hit your daily target on ${s(n, 'day')}`, metric: (_c, m) => m.hits },
-  { id: 'level', emoji: '⭐', name: 'Pip Grower', unit: 'Lv', thresholds: [3, 5, 8, 11, 15, 20], goal: (n) => `Help Pip reach level ${n}`, metric: (c) => c.maxLevel },
+  { id: 'level', emoji: '⭐', name: 'Fire Starter', unit: 'Lv', thresholds: [3, 5, 8, 11, 15, 20], goal: (n) => `Help Sparky reach level ${n}`, metric: (c) => c.maxLevel },
   { id: 'xp', emoji: '💰', name: 'XP Collector', unit: 'XP', thresholds: [250, 1000, 3000, 6000, 12000, 25000], goal: (n) => `Earn ${n.toLocaleString()} XP in total`, metric: (_c, m) => m.xpEarned },
   { id: 'challenges', emoji: '🏆', name: 'Challenge Champ', unit: 'done', thresholds: [1, 3, 6, 12, 25, 50], goal: (n) => `Complete ${s(n, 'weekend challenge')}`, metric: (c) => c.wins.length },
   { id: 'perfect-week', emoji: '🗓️', name: 'Perfect Week', unit: 'weeks', thresholds: [1, 2, 4, 8, 16, 26], goal: (n) => `Hit your target every day, Mon–Sun, for ${s(n, 'week')}`, metric: (_c, m) => m.perfectWeeks },
   { id: 'weekend-warrior', emoji: '⚔️', name: 'Weekend Warrior', unit: 'weekends', thresholds: [1, 3, 6, 12, 26, 52], goal: (n) => `Hit your target on Saturday AND Sunday, ${s(n, 'weekend')}`, metric: (_c, m) => m.weekendWarriors },
   { id: 'holiday-hero', emoji: '🏝️', name: 'Holiday Hero', unit: 'days', thresholds: [3, 7, 14, 30, 60, 100], goal: (n) => `Hit your target on ${s(n, 'holiday day')}`, metric: (_c, m) => m.holidayHits },
   { id: 'big-day', emoji: '💥', name: 'Big Day', unit: 'days', thresholds: [1, 3, 7, 15, 30, 60], goal: (n) => `Earn 100+ XP in a single day, ${s(n, 'time')}`, metric: (_c, m) => m.bigDays },
-  { id: 'marathon', emoji: '🏃', name: 'Marathon', unit: 'days', thresholds: [1, 3, 7, 15, 30, 60], goal: (n) => `Spend 3+ hours outside in a day, ${s(n, 'time')}`, metric: (_c, m) => m.marathons },
+  { id: 'marathon', emoji: '🏃', name: 'Marathon', unit: 'days', thresholds: [1, 3, 7, 15, 30, 60], goal: (n) => `Get 3+ active hours in a day, ${s(n, 'time')}`, metric: (_c, m) => m.marathons },
   { id: 'comeback', emoji: '🦸', name: 'Comeback Kid', unit: 'times', thresholds: [1, 3, 6, 12, 25, 50], goal: (n) => `Win XP back the day after losing some, ${s(n, 'time')}`, metric: (_c, m) => m.comebacks },
-  { id: 'early-bird', emoji: '🌅', name: 'Early Bird', unit: 'times', thresholds: [1, 5, 15, 30, 60, 100], goal: (n) => `Head outside before 9am, ${s(n, 'time')}`, metric: (c) => c.entries.filter((e) => e.minutes >= 5 && hourOf(e.start) < 9).length },
-  { id: 'golden-hour', emoji: '🌇', name: 'Golden Hour', unit: 'times', thresholds: [1, 5, 15, 30, 60, 100], goal: (n) => `Spend 20+ minutes outside after 5pm, ${s(n, 'time')}`, metric: (c) => c.entries.filter((e) => e.minutes >= 20 && hourOf(e.start) >= 17).length },
+  { id: 'early-bird', emoji: '🌅', name: 'Early Bird', unit: 'times', thresholds: [1, 5, 15, 30, 60, 100], goal: (n) => `Get active before 9am, ${s(n, 'time')}`, metric: (c) => c.entries.filter((e) => e.minutes >= 5 && hourOf(e.start) < 9).length },
+  { id: 'golden-hour', emoji: '🌇', name: 'Golden Hour', unit: 'times', thresholds: [1, 5, 15, 30, 60, 100], goal: (n) => `Get 20+ active minutes after 5pm, ${s(n, 'time')}`, metric: (c) => c.entries.filter((e) => e.minutes >= 20 && hourOf(e.start) >= 17).length },
   { id: 'timer', emoji: '⏱️', name: 'Timer Pro', unit: 'sessions', thresholds: [1, 10, 25, 50, 100, 200], goal: (n) => `Save ${s(n, 'session')} with the live timer`, metric: (c) => c.entries.filter((e) => e.source === 'timer').length },
   {
     id: 'explorer',
@@ -131,8 +131,8 @@ export const FAMILIES: BadgeFamily[] = [
     goal: (n) => (n >= CATEGORIES.length ? `Try all ${n} activities` : `Try ${n} different activities`),
     metric: (c) => new Set(c.entries.map((e) => e.category).filter((x) => x && CATEGORIES.some((k) => k.id === x))).size,
   },
-  { id: 'logger', emoji: '📝', name: 'Logger', unit: 'outings', thresholds: [1, 10, 50, 100, 250, 500], goal: (n) => `Log ${s(n, 'outing')}`, metric: (c) => c.entries.length },
-  { id: 'grass-toucher', emoji: '🌱', name: 'Grass Toucher', unit: 'days', thresholds: [3, 14, 30, 60, 120, 365], goal: (n) => `Get outside on ${s(n, 'different day')}`, metric: (_c, m) => m.activeDays },
+  { id: 'logger', emoji: '📝', name: 'Logger', unit: 'sessions', thresholds: [1, 10, 50, 100, 250, 500], goal: (n) => `Log ${s(n, 'session')}`, metric: (c) => c.entries.length },
+  { id: 'grass-toucher', emoji: '👟', name: 'Everyday Mover', unit: 'days', thresholds: [3, 14, 30, 60, 120, 365], goal: (n) => `Get active on ${s(n, 'different day')}`, metric: (_c, m) => m.activeDays },
 ];
 
 export interface FamilyResult {

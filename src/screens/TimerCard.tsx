@@ -2,9 +2,9 @@ import { useEffect, useState } from 'react';
 import { Play, Square, X } from 'lucide-react';
 import { cancelTimer, startTimer, stopTimer, updateTimer, useAppData } from '../data/store';
 import type { Entry } from '../data/types';
-import { CATEGORIES } from '../data/categories';
 import { fmtClock, fmtDur, fmtTime } from '../logic/time';
 import { showToast } from '../components/toast';
+import { ActivityChips } from '../components/ActivityChips';
 import { celebrate, tap } from '../native/platform';
 
 /** Re-render every second while mounted. */
@@ -21,7 +21,7 @@ export function useNow(active: boolean, every = 1000) {
 
 interface Props {
   onEdit?: (e: Entry) => void;
-  /** Saved outside minutes today + today's target (for the live "to go" line) */
+  /** Saved active minutes today + today's target (for the live "to go" line) */
   todayMinutes: number;
   target: number;
   rest: boolean;
@@ -40,7 +40,7 @@ export function TimerCard({ onEdit, todayMinutes, target, rest }: Props) {
           </span>
           <div>
             <h2 className="card-title">Live timer</h2>
-            <p className="muted timer-idle-sub">Heading out? Start it now, stop when you’re back. It saves itself.</p>
+            <p className="muted timer-idle-sub">Starting something? Start it now, stop when you’re done. It saves itself.</p>
           </div>
         </div>
         <button
@@ -50,7 +50,7 @@ export function TimerCard({ onEdit, todayMinutes, target, rest }: Props) {
             startTimer();
           }}
         >
-          <Play size={18} fill="currentColor" /> Start outside timer
+          <Play size={18} fill="currentColor" /> Start activity timer
         </button>
       </section>
     );
@@ -69,7 +69,7 @@ export function TimerCard({ onEdit, todayMinutes, target, rest }: Props) {
       return;
     }
     celebrate();
-    showToast({ msg: `Saved ${fmtDur(e.minutes)} outside 🌳`, action: onEdit ? { label: 'Edit', run: () => onEdit(e) } : undefined });
+    showToast({ msg: `Saved ${fmtDur(e.minutes)} of active time ⚡`, action: onEdit ? { label: 'Edit', run: () => onEdit(e) } : undefined });
   };
 
   const discard = () => {
@@ -80,10 +80,10 @@ export function TimerCard({ onEdit, todayMinutes, target, rest }: Props) {
   };
 
   return (
-    <section className="card timer-running" aria-label="Outside timer running">
+    <section className="card timer-running" aria-label="Activity timer running">
       <div className="spread">
         <span className="timer-badge">
-          <span className="timer-dot" aria-hidden /> 🌳 Outside timer
+          <span className="timer-dot" aria-hidden /> ⚡ Activity timer
         </span>
         <button className="timer-x" onClick={discard} aria-label="Discard timer">
           <X size={18} />
@@ -97,20 +97,8 @@ export function TimerCard({ onEdit, todayMinutes, target, rest }: Props) {
         {!rest && (toGo > 0 ? ` · ${fmtDur(toGo)} to today’s target` : ' · target hit! 🎉')}
       </p>
       {longRun && <p className="timer-warn">Over 8 hours. Forgot to stop it? Stop it, then tap Edit to fix the time.</p>}
-      <div className="chips timer-cats">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            className="chip"
-            aria-pressed={timer.category === c.id}
-            onClick={() => {
-              tap();
-              updateTimer({ category: timer.category === c.id ? undefined : c.id });
-            }}
-          >
-            <span aria-hidden>{c.emoji}</span> {c.label}
-          </button>
-        ))}
+      <div className="timer-cats">
+        <ActivityChips value={timer.category} onChange={(category) => updateTimer({ category })} />
       </div>
       <button className="btn btn-block timer-stop" onClick={stop}>
         <Square size={18} fill="currentColor" /> Stop &amp; save
@@ -127,7 +115,7 @@ export function TimerPill({ onOpen }: { onOpen: () => void }) {
   return (
     <button className="timer-pill" onClick={onOpen} aria-label="Open running timer">
       <span className="timer-dot" aria-hidden />
-      🌳 <span className="tnum">{fmtClock(now - timer.startedAt)}</span>
+      ⚡ <span className="tnum">{fmtClock(now - timer.startedAt)}</span>
     </button>
   );
 }

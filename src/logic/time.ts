@@ -81,7 +81,7 @@ export function splitByDay(e: Pick<Entry, 'start' | 'minutes'>): { day: string; 
   });
 }
 
-/** Map of dayKey → outside minutes (entries crossing midnight are split). */
+/** Map of dayKey → active minutes (entries crossing midnight are split). */
 export function dailyTotals(entries: Entry[]): Map<string, number> {
   const map = new Map<string, number>();
   for (const e of entries) {

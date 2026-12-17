@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { ChevronRight, HelpCircle, Sparkles } from 'lucide-react';
 import { useAppData } from '../data/store';
-import { Pip } from '../mascot/Pip';
+import { Sparky } from '../mascot/Sparky';
 import { Sheet } from '../components/Sheet';
 import { moodFor, moodLine, STAGES, type Mood } from '../logic/progress';
 import { useDerived, type Derived } from '../logic/useProgress';
@@ -22,7 +22,7 @@ const MOODS: { id: Mood; name: string; when: string }[] = [
 /** Extra cell in the evolution sheet showing the holiday look. */
 const HOLIDAY_LOOK = { id: 'holiday' as const, name: 'Holiday', when: 'Every holiday day 😎' };
 
-export function PipScreen() {
+export function SparkyScreen() {
   const data = useAppData();
   const derived = useDerived();
   const { ledger, challenge } = derived;
@@ -37,11 +37,11 @@ export function PipScreen() {
   const holiday = row.info.type === 'holiday';
 
   return (
-    <main className="screen" aria-label="Pip">
+    <main className="screen" aria-label="Sparky">
       <div className="screen-head">
         <div>
-          <p className="screen-sub">Your outdoor buddy</p>
-          <h1 className="screen-title">Pip</h1>
+          <p className="screen-sub">Your activity buddy</p>
+          <h1 className="screen-title">Sparky</h1>
         </div>
         <button
           className="icon-btn"
@@ -61,7 +61,7 @@ export function PipScreen() {
             {moodLine(mood, ledger, row)}
           </div>
           <div className="pip-stage-wrap">
-            <Pip stage={level.stage} mood={mood} size={190} holiday={holiday} />
+            <Sparky stage={level.stage} mood={mood} size={190} holiday={holiday} />
           </div>
           <div className="pip-level-row">
             <span className="level-chip">Lv {level.level}</span>
@@ -90,7 +90,7 @@ export function PipScreen() {
               setEvo(true);
             }}
           >
-            <Sparkles size={18} /> Pip’s evolution
+            <Sparkles size={18} /> Sparky’s evolution
           </button>
         </section>
 
@@ -169,16 +169,16 @@ function StreakCard({ derived }: { derived: Derived }) {
 
 function EvolutionSheet({ level, stage, holiday, onClose }: { level: number; stage: string; holiday: boolean; onClose: () => void }) {
   return (
-    <Sheet title="Pip’s evolution" onClose={onClose}>
+    <Sheet title="Sparky’s evolution" onClose={onClose}>
       <p className="muted evo-intro">
-        Pip grows when you <b className="text-strong">beat your daily target</b>, and shrinks if you miss it. Keep getting outside to reach the Mighty Tree!
+        Sparky grows when you <b className="text-strong">beat your daily target</b>, and shrinks if you miss it. Keep getting active to reach Supernova!
       </p>
       <div className="evo-grid">
         {STAGES.map((s) => {
           const unlocked = level >= s.from;
           return (
             <div key={s.id} className={`evo-cell${s.id === stage ? ' is-current' : ''}`}>
-              <Pip stage={s.id} mood={unlocked ? 'happy' : 'sleepy'} size={84} animated={s.id === stage} locked={!unlocked} holiday={holiday && unlocked} title={`${s.name}${unlocked ? '' : ' (locked)'}`} />
+              <Sparky stage={s.id} mood={unlocked ? 'happy' : 'sleepy'} size={84} animated={s.id === stage} locked={!unlocked} holiday={holiday && unlocked} title={`${s.name}${unlocked ? '' : ' (locked)'}`} />
               <span className="evo-name">{unlocked ? s.name : '???'}</span>
               <span className="evo-lv">Lv {s.from}</span>
             </div>
@@ -186,19 +186,19 @@ function EvolutionSheet({ level, stage, holiday, onClose }: { level: number; sta
         })}
       </div>
       <h3 className="field-label" style={{ marginTop: 22 }}>
-        Pip’s moods
+        Sparky’s moods
       </h3>
       <div className="mood-grid">
         {[...MOODS, HOLIDAY_LOOK].map((m) => (
           <div key={m.id} className="mood-cell">
-            <Pip stage={stage as never} mood={m.id === 'holiday' ? 'happy' : m.id} size={70} animated={false} holiday={holiday || m.id === 'holiday'} />
+            <Sparky stage={stage as never} mood={m.id === 'holiday' ? 'happy' : m.id} size={70} animated={false} holiday={holiday || m.id === 'holiday'} />
             <span className="evo-name">{m.name}</span>
             <span className="mood-when">{m.when}</span>
           </div>
         ))}
       </div>
       <p className="settings-note" style={{ textAlign: 'center' }}>
-        {holiday ? 'It’s a holiday, so Pip has his sunnies on 😎' : 'On holidays Pip wears sunglasses at every stage 😎'}
+        {holiday ? 'It’s a holiday, so Sparky has the sunnies on 😎' : 'On holidays Sparky wears sunglasses at every stage 😎'}
       </p>
     </Sheet>
   );

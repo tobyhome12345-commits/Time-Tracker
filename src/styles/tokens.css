@@ -1,80 +1,108 @@
-/* Design tokens. Light is the default; dark is selected (its own validated steps), not auto-inverted.
+/* Design tokens: "Get Moving" — dark glow, sharp physical cards, orange energy.
+   Light is the default; dark is selected (its own validated steps), not auto-inverted.
    data-theme on <html> is always the *resolved* theme ('light' | 'dark'), set from Settings → theme. */
 :root {
   color-scheme: light;
-  --bg: #f3f6f1;
+  --bg: #e9e7e3;
   --surface: #ffffff;
-  --surface-2: #eef2ec;
-  --surface-3: #e2e8e0;
-  --text: #13201a;
-  --text-2: #56665c;
-  --text-3: #87958c;
-  --border: rgba(16, 32, 22, 0.09);
-  --grid: #e8ece6;
-  --baseline: #c3ccc5;
+  --surface-2: #f2f0ec;
+  --surface-3: #e3dfd9;
+  --text: #111111;
+  --text-2: #55504a;
+  --text-3: #8a837b;
+  --border: rgba(20, 14, 8, 0.16);
+  --grid: #ece8e3;
+  --baseline: #cfc8bf;
 
-  /* Data series: outside green (≥ 3:1 on surface) */
-  --outside: #16a34a;
+  /* Data series: active-time orange (≥ 3:1 on surface) */
+  --active: #ea580c;
   /* Missed-target bars/days: ≥ 2:1 on the surface, always paired with ✓ / labels */
-  --miss: #9fb5a6;
+  --miss: #b3a89e;
   /* Solid fill that carries white text (≥ 4.5:1 in both themes) */
-  --outside-solid: #15803d;
+  --active-solid: #c2410c;
 
   /* Accent is overwritten at runtime from Settings */
-  --accent: #16a34a;
+  --accent: #ea580c;
   --accent-ink: #ffffff;
 
   --good-ink: #0b7a34;
-  --bad-ink: #c2410c;
-  --danger: #dc3c3d;
+  --bad-ink: #dc2626;
+  --danger: #dc2626;
   --sun: #f5b301;
 
-  --shadow-sm: 0 1px 2px rgba(18, 38, 26, 0.05);
-  --shadow: 0 1px 2px rgba(18, 38, 26, 0.04), 0 8px 24px rgba(18, 38, 26, 0.07);
-  --shadow-lg: 0 -8px 40px rgba(10, 24, 16, 0.18);
-  --scrim: rgba(8, 18, 12, 0.42);
+  /* Physical depth: a lit top edge + a tight contact shadow + a soft drop. */
+  --edge-hi: rgba(255, 255, 255, 0.95);
+  --edge-lo: rgba(20, 14, 8, 0.08);
+  --shadow-sm: 0 1px 0 rgba(20, 14, 8, 0.08), 0 2px 6px -2px rgba(20, 14, 8, 0.16);
+  --slab: #cbc3b8;
+  --shadow: inset 0 1px 0 var(--edge-hi), 0 4px 0 var(--slab), 0 16px 26px -14px rgba(60, 30, 10, 0.4);
+  --shadow-lg: 0 -10px 40px rgba(20, 10, 4, 0.24);
+  --scrim: rgba(10, 8, 6, 0.5);
 
-  --radius-sm: 12px;
-  --radius: 20px;
-  --radius-lg: 28px;
+  /* Glow behind everything: follows the accent */
+  --glow-a: 58%;
+  --glow-b: 45%;
+  --grain: 0.06;
 
-  --font: 'Nunito Variable', 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  /* Tab bar is always the dark "phone dock" look */
+  --dock: #141416;
+  --dock-ink: rgba(255, 255, 255, 0.55);
+
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius: 6px;
+  --radius-lg: 8px;
+
+  --font: 'Archivo Variable', 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Anton', 'Archivo Variable', 'Impact', sans-serif;
 
   /* Capacitor SystemBars (insetsHandling: css) injects --safe-area-inset-*; browsers use env(). */
   --safe-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
-  --tabbar-h: 68px;
+  /* Floating dock height + its gap from the bottom edge */
+  --tabbar-h: 82px;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0d1310;
-  --surface: #18201b;
-  --surface-2: #202a24;
-  --surface-3: #2b372f;
-  --text: #ebf2ed;
-  --text-2: #a3b2a8;
-  --text-3: #6f7f75;
-  --border: rgba(255, 255, 255, 0.08);
-  --grid: #26302a;
-  --baseline: #3f4b43;
+  --bg: #0b0b0c;
+  --surface: #18181a;
+  --surface-2: #232326;
+  --surface-3: #2f2f33;
+  --text: #f6f4f1;
+  --text-2: #aaa49d;
+  --text-3: #7d776f;
+  --border: rgba(255, 255, 255, 0.1);
+  --grid: #26262a;
+  --baseline: #414146;
 
-  /* Dark steps (validated vs #18201b) */
-  --outside: #22b05a;
-  --miss: #56695d;
+  /* Dark steps (validated vs #18181a) */
+  --active: #fb923c;
+  --miss: #5e5852;
 
   --good-ink: #53c97a;
-  --bad-ink: #fb923c;
-  --danger: #eb6263;
+  --bad-ink: #f87171;
+  --danger: #f87171;
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.28);
-  --shadow-lg: 0 -8px 40px rgba(0, 0, 0, 0.5);
-  --scrim: rgba(0, 0, 0, 0.6);
+  --edge-hi: rgba(255, 255, 255, 0.075);
+  --edge-lo: rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.5), 0 2px 8px -2px rgba(0, 0, 0, 0.6);
+  --slab: #050505;
+  --shadow: inset 0 1px 0 var(--edge-hi), 0 4px 0 var(--slab), 0 18px 34px -14px rgba(0, 0, 0, 0.9);
+  --shadow-lg: 0 -10px 40px rgba(0, 0, 0, 0.6);
+  --scrim: rgba(0, 0, 0, 0.66);
+
+  --glow-a: 88%;
+  --glow-b: 70%;
+  --grain: 0.09;
+
+  --dock: #1d1d20;
 }
 
 :root {
-  --outside-soft: color-mix(in oklab, var(--outside) 14%, var(--surface));
+  --active-soft: color-mix(in oklab, var(--active) 15%, var(--surface));
   --accent-soft: color-mix(in oklab, var(--accent) 16%, var(--surface));
   --accent-strong: color-mix(in oklab, var(--accent) 82%, var(--text));
+  /* Raised surface: a hair lighter at the top edge, like a real slab catching light */
+  --surface-raised: linear-gradient(180deg, color-mix(in oklab, var(--surface) 94%, #fff) 0%, var(--surface) 38%);
 }

@@ -1,4 +1,4 @@
-/* Levels: XP → level → Pip's growth stage. Levels can go down when XP is lost. */
+/* Levels: XP → level → Sparky's evolution stage. Levels can go down when XP is lost. */
 
 /** Cumulative XP needed to reach level n (n ≥ 1). */
 export function xpForLevel(n: number): number {
@@ -8,12 +8,12 @@ export function xpForLevel(n: number): number {
 export type Stage = 'seed' | 'sprout' | 'sapling' | 'bud' | 'bloom' | 'tree';
 
 export const STAGES: { id: Stage; name: string; from: number; blurb: string }[] = [
-  { id: 'seed', name: 'Seed', from: 1, blurb: 'Tiny, but full of potential.' },
-  { id: 'sprout', name: 'Sprout', from: 3, blurb: 'First leaves! Pip is waking up.' },
-  { id: 'sapling', name: 'Sapling', from: 5, blurb: 'Taller, leafier, braver.' },
-  { id: 'bud', name: 'Bud', from: 8, blurb: 'Something exciting is about to bloom…' },
-  { id: 'bloom', name: 'Bloom', from: 11, blurb: 'In full flower. Absolutely glowing.' },
-  { id: 'tree', name: 'Mighty Tree', from: 15, blurb: 'A legend of the outdoors. Shades on. 😎' },
+  { id: 'seed', name: 'Spark', from: 1, blurb: 'Tiny, but crackling with energy.' },
+  { id: 'sprout', name: 'Ember', from: 3, blurb: 'Warming up! Sparky is getting going.' },
+  { id: 'sapling', name: 'Flame', from: 5, blurb: 'Taller, brighter, braver.' },
+  { id: 'bud', name: 'Blaze', from: 8, blurb: 'Things are really heating up…' },
+  { id: 'bloom', name: 'Fireball', from: 11, blurb: 'Fully fired up. Absolutely glowing.' },
+  { id: 'tree', name: 'Supernova', from: 15, blurb: 'A legend of getting active. Shades on. 😎' },
 ];
 
 export function stageFor(level: number): Stage {

@@ -1,8 +1,8 @@
 {
-  "name": "touch-grass",
+  "name": "get-moving",
   "private": true,
   "version": "1.0.0",
-  "description": "Touch Grass – track inside (screen) time vs outside time. Offline Android app built with Capacitor.",
+  "description": "Get Moving – track your active time, earn XP and grow Sparky. Offline Android app built with Capacitor.",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -21,7 +21,8 @@
     "@capacitor/preferences": "^8.0.1",
     "@capacitor/share": "^8.0.3",
     "@capacitor/splash-screen": "^8.0.2",
-    "@fontsource-variable/nunito": "^5.3.0",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/anton": "^5.3.1",
     "lucide-react": "^1.80.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

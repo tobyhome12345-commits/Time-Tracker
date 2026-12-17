@@ -2,7 +2,8 @@ name: Build Android APK
 
 # Every push (any branch) builds a signed APK and publishes it as the "latest" GitHub Release.
 # Stable download link:
-#   https://github.com/tobyhome12345-commits/Time-Tracker/releases/latest/download/TouchGrass.apk
+#   https://github.com/tobyhome12345-commits/Time-Tracker/releases/latest/download/GetMoving.apk
+#   (TouchGrass.apk is still attached too, so the old forever link keeps working)
 on:
   push:
   workflow_dispatch:
@@ -47,7 +48,7 @@ jobs:
           NAME="1.0.${{ github.run_number }}"
           echo "code=$CODE" >> "$GITHUB_OUTPUT"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
-          echo "Building Touch Grass $NAME (versionCode $CODE)"
+          echo "Building Get Moving $NAME (versionCode $CODE)"
 
       - name: Install dependencies
         run: npm ci
@@ -76,31 +77,37 @@ jobs:
           APK=android/app/build/outputs/apk/release/app-release.apk
           APKSIGNER=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)apksigner
           "$APKSIGNER" verify --print-certs "$APK" | tee signature.txt
+          # The signing certificate was made when the app was called Touch Grass. It must never change,
+          # or updates stop installing over the old app.
           grep -q "CN=Touch Grass" signature.txt
+          cp "$APK" GetMoving.apk
           cp "$APK" TouchGrass.apk
-          ls -lh TouchGrass.apk
+          ls -lh GetMoving.apk TouchGrass.apk
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: TouchGrass-${{ steps.ver.outputs.name }}
-          path: TouchGrass.apk
+          name: GetMoving-${{ steps.ver.outputs.name }}
+          path: GetMoving.apk
           retention-days: 14
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v3
         with:
           tag_name: v${{ steps.ver.outputs.name }}
-          name: Touch Grass ${{ steps.ver.outputs.name }}
+          name: Get Moving ${{ steps.ver.outputs.name }}
           target_commitish: ${{ github.sha }}
           make_latest: 'true'
-          files: TouchGrass.apk
+          files: |
+            GetMoving.apk
+            TouchGrass.apk
           body: |
-            🌱 **Touch Grass ${{ steps.ver.outputs.name }}**
+            ⚡ **Get Moving ${{ steps.ver.outputs.name }}**
 
-            **Install on Android:** tap `TouchGrass.apk` below (or use the forever link
-            https://github.com/${{ github.repository }}/releases/latest/download/TouchGrass.apk),
+            **Install on Android:** tap `GetMoving.apk` below (or use the forever link
+            https://github.com/${{ github.repository }}/releases/latest/download/GetMoving.apk),
             then open the download and tap **Install** / **Update**. Your data is kept.
+            (`TouchGrass.apk` is the exact same app, kept so old links still work.)
 
             Built from `${{ github.ref_name }}` @ ${{ github.sha }}
             > ${{ github.event.head_commit.message }}

@@ -6,21 +6,21 @@ import { looksLikeBackup, normalizeData } from './migrate';
 import type { AppData } from './types';
 
 export interface BackupFile {
-  app: 'touch-grass';
+  app: 'get-moving' | 'touch-grass';
   version: string;
   exportedAt: string;
   data: AppData;
 }
 
 export function makeBackup(data: AppData): BackupFile {
-  return { app: 'touch-grass', version: __APP_VERSION__, exportedAt: new Date().toISOString(), data };
+  return { app: 'get-moving', version: __APP_VERSION__, exportedAt: new Date().toISOString(), data };
 }
 
 export function backupFileName(now = Date.now()) {
-  return `touch-grass-backup-${dayKey(now)}.json`;
+  return `get-moving-backup-${dayKey(now)}.json`;
 }
 
-/** Export: on Android saves a copy in Documents/TouchGrass (when allowed) and opens the share sheet.
+/** Export: on Android saves a copy in Documents/GetMoving (when allowed) and opens the share sheet.
  *  In a browser it downloads the file. Returns where it was saved, if anywhere. */
 export async function exportBackup(data: AppData): Promise<{ savedTo?: string; shared: boolean }> {
   const json = JSON.stringify(makeBackup(data), null, 2);
@@ -38,14 +38,14 @@ export async function exportBackup(data: AppData): Promise<{ savedTo?: string; s
   }
   let savedTo: string | undefined;
   try {
-    await Filesystem.writeFile({ path: `TouchGrass/${name}`, data: json, directory: Directory.Documents, encoding: Encoding.UTF8, recursive: true });
-    savedTo = `Documents/TouchGrass/${name}`;
+    await Filesystem.writeFile({ path: `GetMoving/${name}`, data: json, directory: Directory.Documents, encoding: Encoding.UTF8, recursive: true });
+    savedTo = `Documents/GetMoving/${name}`;
   } catch {
     // Older Android versions need storage permission; the share sheet still works.
   }
   const cached = await Filesystem.writeFile({ path: name, data: json, directory: Directory.Cache, encoding: Encoding.UTF8 });
   try {
-    await Share.share({ title: 'Touch Grass backup', text: 'My Touch Grass backup 🌱', files: [cached.uri], dialogTitle: 'Save or send your backup' });
+    await Share.share({ title: 'Get Moving backup', text: 'My Get Moving backup ⚡', files: [cached.uri], dialogTitle: 'Save or send your backup' });
     return { savedTo, shared: true };
   } catch {
     // User closed the share sheet.
@@ -65,11 +65,11 @@ export function parseBackup(text: string): ParsedBackup {
   try {
     raw = JSON.parse(text);
   } catch {
-    throw new Error('That file isn’t a Touch Grass backup (not JSON).');
+    throw new Error('That file isn’t a Get Moving backup (not JSON).');
   }
-  const wrapped = raw && typeof raw === 'object' && 'data' in raw && (raw as BackupFile).app === 'touch-grass';
+  const wrapped = raw && typeof raw === 'object' && 'data' in raw && ['get-moving', 'touch-grass'].includes((raw as BackupFile).app);
   const payload = wrapped ? (raw as BackupFile).data : raw;
-  if (!looksLikeBackup(payload)) throw new Error('That file isn’t a Touch Grass backup.');
+  if (!looksLikeBackup(payload)) throw new Error('That file isn’t a Get Moving backup.');
   const data = normalizeData(payload);
   return { data, exportedAt: wrapped ? (raw as BackupFile).exportedAt : undefined, entries: data.entries.length };
 }

@@ -106,10 +106,10 @@ function PeriodView(props: { stats: PeriodStats; canGoForward: boolean; onShift:
         </button>
       </div>
 
-      <section className="card share-card" aria-label="Time outside">
+      <section className="card share-card" aria-label="Active time">
         <div className="share-top">
           <div>
-            <div className="share-label">Time outside</div>
+            <div className="share-label">Active time</div>
             <div className="share-value tnum">{fmtDur(s.cur.minutes)}</div>
           </div>
           {(s.cur.minutes || s.prev.minutes) > 0 && <Delta value={s.cur.minutes - s.prev.minutes} unit="min" note={note} />}
@@ -144,7 +144,7 @@ function PeriodView(props: { stats: PeriodStats; canGoForward: boolean; onShift:
               </>
             ) : (
               <div className="stat-sub" style={{ marginTop: 8 }}>
-                No outdoor time yet
+                No active time yet
               </div>
             );
           })()}
@@ -157,7 +157,7 @@ function PeriodView(props: { stats: PeriodStats; canGoForward: boolean; onShift:
           {s.period === 'week' && (
             <div className="legend">
               <span className="legend-item">
-                <i style={{ background: 'var(--outside)' }} /> Hit
+                <i style={{ background: 'var(--active)' }} /> Hit
               </span>
               <span className="legend-item">
                 <i style={{ background: 'var(--miss)' }} /> Missed
@@ -182,7 +182,7 @@ function PeriodView(props: { stats: PeriodStats; canGoForward: boolean; onShift:
             <thead>
               <tr>
                 <th scope="col">Day</th>
-                <th scope="col">Outside</th>
+                <th scope="col">Active</th>
                 <th scope="col">Target</th>
                 <th scope="col">XP</th>
               </tr>
@@ -206,7 +206,7 @@ function PeriodView(props: { stats: PeriodStats; canGoForward: boolean; onShift:
               tap();
               setSelected(k);
             }}
-            ariaLabel={`Outside time per day, ${periodTitle(s, now)}`}
+            ariaLabel={`Active time per day, ${periodTitle(s, now)}`}
           />
         )}
         {!table && sel && <Readout d={sel} onOpen={() => onOpenDay(startOfDay(sel.ts))} />}

@@ -2,13 +2,13 @@ import type { AppData, Entry } from '../data/types';
 import { addDays, DAY_MS, dayKey, keyToTs, startOfDay, startOfWeek } from './time';
 import { dayInfo, type ChallengeWin, type DayInfo } from './xp';
 
-/* Weekend challenges: one per Mon–Sun week, but only outdoor time on FREE days
+/* Weekend challenges: one per Mon–Sun week, but only active time on FREE days
    (Saturday, Sunday and holiday days) counts. Completing one = +50 XP. */
 
 export interface ChallengeCtx {
   /** Entries that started on this week's free days, up to the day being checked */
   entries: Entry[];
-  /** This week's free days so far, with minutes outside */
+  /** This week's free days so far, with active minutes */
   days: { info: DayInfo; minutes: number }[];
   /** Every entry (for "something new") */
   all: Entry[];
@@ -26,20 +26,20 @@ const hourOf = (ts: number) => new Date(ts).getHours();
 const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
 
 export const CHALLENGES: ChallengeDef[] = [
-  { id: 'sun-chaser', emoji: '☀️', name: 'Sun Chaser', desc: 'Spend 4 hours outside on free days this week', check: (c) => [Math.min(sum(c.days.map((d) => d.minutes)), 240), 240] },
-  { id: 'big-adventure', emoji: '🗺️', name: 'Big Adventure', desc: 'Go on one outing of 90 minutes or more', check: (c) => [Math.min(Math.max(0, ...c.entries.map((e) => e.minutes)), 90), 90] },
+  { id: 'sun-chaser', emoji: '⚡', name: 'Power Hours', desc: 'Get 4 hours of active time on free days this week', check: (c) => [Math.min(sum(c.days.map((d) => d.minutes)), 240), 240] },
+  { id: 'big-adventure', emoji: '🗺️', name: 'Big Adventure', desc: 'Do one session of 90 minutes or more', check: (c) => [Math.min(Math.max(0, ...c.entries.map((e) => e.minutes)), 90), 90] },
   { id: 'mix-it-up', emoji: '🎨', name: 'Mix It Up', desc: 'Do 2 different activities', check: (c) => [Math.min(new Set(c.entries.map((e) => e.category).filter(Boolean)).size, 2), 2] },
-  { id: 'early-riser', emoji: '🌅', name: 'Early Riser', desc: 'Get outside for 15+ minutes before 10am', check: (c) => [c.entries.some((e) => hourOf(e.start) < 10 && e.minutes >= 15) ? 1 : 0, 1] },
-  { id: 'hat-trick', emoji: '🎩', name: 'Hat-trick', desc: 'Go outside 3 separate times', check: (c) => [Math.min(c.entries.length, 3), 3] },
+  { id: 'early-riser', emoji: '🌅', name: 'Early Riser', desc: 'Get active for 15+ minutes before 10am', check: (c) => [c.entries.some((e) => hourOf(e.start) < 10 && e.minutes >= 15) ? 1 : 0, 1] },
+  { id: 'hat-trick', emoji: '🎩', name: 'Hat-trick', desc: 'Get active 3 separate times', check: (c) => [Math.min(c.entries.length, 3), 3] },
   { id: 'double-target', emoji: '🎯', name: 'Double Target', desc: 'Hit your daily target on 2 free days', check: (c) => [Math.min(c.days.filter((d) => !d.info.rest && d.minutes >= d.info.target).length, 2), 2] },
   { id: 'timer-trek', emoji: '⏱️', name: 'Timer Trek', desc: 'Record a 45-minute session with the live timer', check: (c) => [c.entries.some((e) => e.source === 'timer' && e.minutes >= 45) ? 1 : 0, 1] },
-  { id: 'golden-hour', emoji: '🌇', name: 'Golden Hour', desc: 'Spend 30+ minutes outside after 5pm', check: (c) => [Math.min(sum(c.entries.filter((e) => hourOf(e.start) >= 17).map((e) => e.minutes)), 30), 30] },
+  { id: 'golden-hour', emoji: '🌇', name: 'Golden Hour', desc: 'Get 30+ active minutes after 5pm', check: (c) => [Math.min(sum(c.entries.filter((e) => hourOf(e.start) >= 17).map((e) => e.minutes)), 30), 30] },
   { id: 'something-new', emoji: '✨', name: 'Something New', desc: 'Do an activity you haven’t done in the last 2 weeks', check: (c) => [c.entries.some((e) => isNewActivity(e, c.all)) ? 1 : 0, 1] },
   {
     id: 'morning-afternoon',
     emoji: '🌤️',
     name: 'Double Dip',
-    desc: 'Go outside before noon AND after 2pm on the same day',
+    desc: 'Get active before noon AND after 2pm on the same day',
     check: (c) => [c.days.some((d) => {
       const es = c.entries.filter((e) => dayKey(e.start) === d.info.key);
       return es.some((e) => hourOf(e.start) < 12) && es.some((e) => hourOf(e.start) >= 14);

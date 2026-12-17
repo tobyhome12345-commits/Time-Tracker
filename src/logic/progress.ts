@@ -7,7 +7,7 @@ export { STAGES, levelInfo, stageFor, xpForLevel, type LevelInfo, type Stage } f
 
 export type Mood = 'sleepy' | 'happy' | 'cheer' | 'worried' | 'droopy' | 'rest';
 
-/** Pip's mood for a ledger row (today uses the clock; past days use how they ended). */
+/** Sparky's mood for a ledger row (today uses the clock; past days use how they ended). */
 export function moodFor(ledger: Ledger, row: LedgerRow, now = Date.now()): Mood {
   if (row.info.rest) return 'rest';
   if (row.hit) return 'cheer';
@@ -28,7 +28,7 @@ export function moodLine(mood: Mood, ledger: Ledger, row: LedgerRow, now = Date.
     case 'rest':
       return pick(['Rest day. Get well soon! 💤', 'Taking it easy today. No XP lost 😌']);
     case 'cheer':
-      return row.isToday ? pick([`Target smashed! +${row.xp} XP 🎉`, 'We did it! I can feel myself growing! 🌱', 'Best. Day. Ever. 🌟']) : `We hit the target that day! +${row.xp} XP 🎉`;
+      return row.isToday ? pick([`Target smashed! +${row.xp} XP 🎉`, 'We did it! I can feel myself burning brighter! 🔥', 'Best. Day. Ever. 🌟']) : `We hit the target that day! +${row.xp} XP 🎉`;
     case 'worried':
       return ledger.atRisk > 0 ? `${fmtDur(toGo)} to go or we lose ${ledger.atRisk} XP tonight! 😰` : `${fmtDur(toGo)} to go to hit today’s target! 😰`;
     case 'happy':
@@ -36,6 +36,6 @@ export function moodLine(mood: Mood, ledger: Ledger, row: LedgerRow, now = Date.
     case 'droopy':
       return row.isToday ? 'We lost some XP yesterday… let’s win it back today! 🥺' : `We missed the target that day (${row.xp} XP) 🥺`;
     case 'sleepy':
-      return pick(['Zzz… let’s get outside today! ☀️', `Today’s target: ${fmtDur(row.info.target)}. Let’s go! 🌳`, 'Psst. I’m a plant. I need sunshine. ☀️']);
+      return pick(['Zzz… let’s get moving today! ⚡', `Today’s target: ${fmtDur(row.info.target)}. Let’s go! 💪`, 'Psst. I’m a spark. I need you to move to stay lit! 🔥']);
   }
 }

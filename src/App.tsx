@@ -8,7 +8,7 @@ import { STAGES } from './logic/progress';
 import { earnedKeys, FAMILIES, staleKeys, TIERS } from './logic/badges';
 import { showToast } from './components/toast';
 import { celebrate } from './native/platform';
-import { PipScreen } from './screens/PipScreen';
+import { SparkyScreen } from './screens/SparkyScreen';
 import { SettingsScreen } from './screens/Settings';
 import { applyTheme, onSystemThemeChange } from './theme';
 import { TodayScreen } from './screens/Today';
@@ -33,7 +33,7 @@ export function App() {
     return onSystemThemeChange(() => applyTheme({ theme, accent }));
   }, [theme, accent]);
 
-  // Celebrate: target hit, level up/down (Pip evolving/shrinking), challenge wins, new badges.
+  // Celebrate: target hit, level up/down (Sparky evolving/shrinking), challenge wins, new badges.
   const { ledger, wins, badges } = useDerived();
   const prev = useRef<{ level: number; hit: boolean; day: string; wins: number } | null>(null);
   useEffect(() => {
@@ -48,9 +48,9 @@ export function App() {
     }
     if (p && lvl > p.level) {
       const evolved = STAGES.find((s) => s.from === lvl && s.from > 1);
-      msgs.push(evolved ? `🌟 Pip evolved into a ${evolved.name}!` : `🌱 Level up! Pip is now level ${lvl}`);
+      msgs.push(evolved ? `🌟 Sparky evolved into a ${evolved.name}!` : `⚡ Level up! Sparky is now level ${lvl}`);
     } else if (p && lvl < p.level) {
-      msgs.push(`🥺 Pip dropped to level ${lvl}. Win it back outside!`);
+      msgs.push(`🥺 Sparky dropped to level ${lvl}. Win it back by getting active!`);
     }
     prev.current = cur;
     revokeBadges(staleKeys(badges, data.badges)); // a fixed/deleted log takes its badge with it
@@ -104,9 +104,10 @@ export function App() {
 
   return (
     <div className="app">
+      <div className="bg-glow" aria-hidden />
       <div className="statusbar-scrim" aria-hidden />
       {tab === 'today' && <TodayScreen dayTs={dayTs} setDayTs={setDayTs} onOpenPip={() => setTab('pip')} />}
-      {tab === 'pip' && <PipScreen />}
+      {tab === 'pip' && <SparkyScreen />}
       {tab === 'stats' && (
         <StatsScreen
           onOpenDay={(ts) => {

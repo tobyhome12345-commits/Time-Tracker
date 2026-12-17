@@ -1,7 +1,8 @@
 import { useMemo, useState } from 'react';
 import { Minus, Play, Plus, Trash2 } from 'lucide-react';
 import { Sheet } from '../components/Sheet';
-import { CATEGORIES, OUTSIDE_EMOJI } from '../data/categories';
+import { ACTIVE_EMOJI } from '../data/categories';
+import { ActivityChips } from '../components/ActivityChips';
 import { addEntry, deleteEntry, getState, restoreEntry, startTimer, updateEntry } from '../data/store';
 import type { Entry } from '../data/types';
 import { dayKey, fmtDur, fromInputs, MIN, sameDay, toDateInput, toTimeInput } from '../logic/time';
@@ -58,7 +59,7 @@ export function LogSheet({ entry, dayTs, onClose }: LogSheetProps) {
     } else {
       const e = addEntry({ minutes, start, category, note: n, source: custom ? 'custom' : 'quick' });
       const when = sameDay(start, now) ? '' : ` on ${new Date(start).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric' })}`;
-      showToast({ msg: `Logged ${fmtDur(minutes)} outside${when} ${OUTSIDE_EMOJI}`, action: { label: 'Undo', run: () => deleteEntry(e.id) } });
+      showToast({ msg: `Logged ${fmtDur(minutes)} of active time${when} ${ACTIVE_EMOJI}`, action: { label: 'Undo', run: () => deleteEntry(e.id) } });
     }
     onClose();
   };
@@ -74,7 +75,7 @@ export function LogSheet({ entry, dayTs, onClose }: LogSheetProps) {
   const timerInstead = () => {
     tap();
     startTimer(category);
-    showToast({ msg: 'Outside timer started ⏱️ Have fun!' });
+    showToast({ msg: 'Activity timer started ⏱️ Have fun!' });
     onClose();
   };
 
@@ -84,7 +85,7 @@ export function LogSheet({ entry, dayTs, onClose }: LogSheetProps) {
 
   return (
     <Sheet
-      title={editing ? 'Edit outdoor time' : `Log outside ${OUTSIDE_EMOJI}`}
+      title={editing ? 'Edit active time' : `Log active time ${ACTIVE_EMOJI}`}
       onClose={onClose}
       footer={
         <>
@@ -104,7 +105,7 @@ export function LogSheet({ entry, dayTs, onClose }: LogSheetProps) {
       }
     >
       <span className="field-label" style={{ marginTop: 4 }}>
-        How long were you outside?
+        How long were you active?
       </span>
       <div className="chips">
         {PRESETS.map((p) => (
@@ -144,21 +145,7 @@ export function LogSheet({ entry, dayTs, onClose }: LogSheetProps) {
       <span className="field-label">
         What did you do? <span className="faint">(optional)</span>
       </span>
-      <div className="chips">
-        {CATEGORIES.map((c) => (
-          <button
-            key={c.id}
-            className="chip"
-            aria-pressed={category === c.id}
-            onClick={() => {
-              tap();
-              setCategory(category === c.id ? undefined : c.id);
-            }}
-          >
-            <span aria-hidden>{c.emoji}</span> {c.label}
-          </button>
-        ))}
-      </div>
+      <ActivityChips value={category} onChange={setCategory} />
 
       <label className="field-label" htmlFor="log-note">
         Note <span className="faint">(optional)</span>

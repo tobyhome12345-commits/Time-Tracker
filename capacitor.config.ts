@@ -2,7 +2,7 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'com.touchgrass.tracker',
-  appName: 'Touch Grass',
+  appName: 'Get Moving',
   webDir: 'dist',
   android: {
     // Keep WebView content on device only; no remote URLs.
@@ -17,7 +17,7 @@ const config: CapacitorConfig = {
     SplashScreen: {
       launchShowDuration: 600,
       launchAutoHide: true,
-      backgroundColor: '#8fd3ff',
+      backgroundColor: '#0b0b0c',
       showSpinner: false,
     },
   },
