@@ -364,3 +364,31 @@
   font-weight: 750;
   letter-spacing: 0;
 }
+
+/* ───── Today header: big day name on its own line, date + day buttons underneath ───── */
+
+.day-head {
+  margin: 6px 0 12px;
+}
+
+.day-head-title {
+  overflow-wrap: anywhere;
+}
+
+.day-head-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.day-head-date {
+  margin: 0;
+  min-width: 0;
+}
+
+.today-jump {
+  min-height: 44px;
+  padding: 0 14px;
+}

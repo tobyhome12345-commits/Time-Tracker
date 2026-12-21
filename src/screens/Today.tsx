@@ -50,23 +50,23 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
 
   return (
     <main className="screen" aria-label="Today">
-      <div className="screen-head">
-        <div style={{ minWidth: 0 }}>
-          <p className="screen-sub">{fmtDayLong(dayTs)}</p>
-          <h1 className="screen-title">{relativeDayName(dayTs)}</h1>
-        </div>
-        <div className="row" style={{ gap: 8 }}>
-          {!isToday && (
-            <button className="btn btn-soft today-jump" onClick={() => setDayTs(today)}>
-              Today
+      <div className="day-head">
+        <h1 className="screen-title day-head-title">{relativeDayName(dayTs)}</h1>
+        <div className="day-head-bar">
+          <p className="screen-sub day-head-date">{fmtDayLong(dayTs)}</p>
+          <div className="row" style={{ gap: 8 }}>
+            {!isToday && (
+              <button className="btn btn-soft today-jump" onClick={() => setDayTs(today)}>
+                Today
+              </button>
+            )}
+            <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous day">
+              <ChevronLeft size={22} />
             </button>
-          )}
-          <button className="icon-btn" onClick={() => go(-1)} aria-label="Previous day">
-            <ChevronLeft size={22} />
-          </button>
-          <button className="icon-btn" onClick={() => go(1)} disabled={isToday} aria-label="Next day">
-            <ChevronRight size={22} />
-          </button>
+            <button className="icon-btn" onClick={() => go(1)} disabled={isToday} aria-label="Next day">
+              <ChevronRight size={22} />
+            </button>
+          </div>
         </div>
       </div>
 
