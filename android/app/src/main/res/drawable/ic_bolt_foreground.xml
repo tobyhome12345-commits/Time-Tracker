@@ -1,9 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Get Moving launcher icon foreground layer: a sharp lightning bolt (same shape as resources/icon.svg). -->
+<!-- Get Moving launcher icon foreground layer: a glowing orange lightning bolt (same shape as resources/icon.svg). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#FFFFFFFF" android:pathData="M60.2,28.6 L37.3,59.4 L51.4,59.4 L46.1,81.4 L70.7,48 L56.6,48 Z" />
+    <path android:pathData="M60.2,28.6 L37.3,59.4 L51.4,59.4 L46.1,81.4 L70.7,48 L56.6,48 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="32" android:startY="29" android:endX="76" android:endY="79"
+                android:startColor="#FFFFB45C" android:endColor="#FFEA580C" />
+        </aapt:attr>
+    </path>
 </vector>
