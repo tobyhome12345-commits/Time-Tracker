@@ -1154,8 +1154,51 @@
   animation: pip-float 3s ease-in-out infinite;
 }
 
-.pip-mood-droopy .pip-body {
-  filter: saturate(0.55);
+/* Droopy's face sits lower */
+.pip-mood-droopy .pip-eyes {
+  transform-origin: 100px 144px;
+}
+
+.pip-anim .pip-rain {
+  animation: pip-rain 0.9s linear infinite;
+}
+
+.pip-anim .pip-smoke {
+  animation: pip-float 3s ease-in-out infinite;
+}
+
+.pip-anim .pip-drip {
+  animation: pip-drip 2.4s ease-in infinite;
+}
+
+@keyframes pip-rain {
+  from {
+    transform: translate(3px, -10px);
+    opacity: 0;
+  }
+  35%,
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: translate(-3px, 12px);
+    opacity: 0;
+  }
+}
+
+@keyframes pip-drip {
+  0% {
+    transform: scale(0);
+  }
+  45% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  85%,
+  to {
+    transform: translateY(26px);
+    opacity: 0;
+  }
 }
 
 .pip-locked * {

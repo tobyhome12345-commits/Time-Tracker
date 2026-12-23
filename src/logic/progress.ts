@@ -34,7 +34,7 @@ export function moodLine(mood: Mood, ledger: Ledger, row: LedgerRow, now = Date.
     case 'happy':
       return pick([`Nice! Just ${fmtDur(toGo)} more to hit the target 🌞`, `Keep going, ${fmtDur(toGo)} to go! 💪`]);
     case 'droopy':
-      return row.isToday ? 'We lost some XP yesterday… let’s win it back today! 🥺' : `We missed the target that day (${row.xp} XP) 🥺`;
+      return row.isToday ? pick(['We lost some XP yesterday… let’s win it back today! 🥺', 'We lost some XP and my fire went out… get moving and relight me! 🌧️']) : `We missed the target that day (${row.xp} XP) 🥺`;
     case 'sleepy':
       return pick(['Zzz… let’s get moving today! ⚡', `Today’s target: ${fmtDur(row.info.target)}. Let’s go! 💪`, 'Psst. I’m a spark. I need you to move to stay lit! 🔥']);
   }
