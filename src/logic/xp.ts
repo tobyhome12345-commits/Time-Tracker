@@ -9,6 +9,7 @@ import { dailyTotals, dayKey, isWeekend, keyToTs, nextKey, startOfWeek } from '.
    Day type → target:  holiday (any holiday period) > weekend (Sat/Sun) > weekday
    Hit the target:     +25 bonus, +1 per extra minute (max 240), +5 × streak (max +25)
    Miss the target:    −1 per minute short, applied once the day is over (midnight)
+   "Don't remember":   a past day marked as reached counts as hit (streak goes on), no XP change
    Rest day:           no target, no XP change, streak paused (not broken)
    Challenge complete: +50 (on the day it's completed)
    XP total never goes below 0.
@@ -86,7 +87,7 @@ export function restDaysUsedInWeek(restDays: string[], key: string): string[] {
 }
 
 export interface XpPart {
-  kind: 'target' | 'extra' | 'streak' | 'short' | 'challenge' | 'rest';
+  kind: 'target' | 'extra' | 'streak' | 'short' | 'challenge' | 'rest' | 'reached';
   label: string;
   xp: number;
 }
@@ -95,6 +96,8 @@ export interface LedgerRow {
   info: DayInfo;
   minutes: number;
   hit: boolean;
+  /** Hit only because the day was marked "reached, can't remember": worth no XP either way. */
+  reached: boolean;
   /** Today, target not hit yet: no loss applied (yet). */
   pending: boolean;
   isToday: boolean;
@@ -131,13 +134,14 @@ export interface Ledger {
 
 /**
  * Build the day-by-day XP ledger from `trackingSince` to today.
- * `totals` = dayKey → active minutes (from dailyTotals). `wins` = challenge completions.
+ * `totals` = dayKey → logged minutes (from dailyTotals). `wins` = challenge completions.
  */
 export function buildLedger(data: AppData, totals: Map<string, number>, now = Date.now(), wins: ChallengeWin[] = []): Ledger {
   const todayKey = dayKey(now);
   const winByDay = new Map<string, ChallengeWin[]>();
   for (const w of wins) winByDay.set(w.day, [...(winByDay.get(w.day) ?? []), w]);
 
+  const marked = new Set(data.reachedDays);
   const rows: LedgerRow[] = [];
   let total = 0;
   let streak = 0;
@@ -146,10 +150,11 @@ export function buildLedger(data: AppData, totals: Map<string, number>, now = Da
 
   for (let guard = 0; guard < 5000; guard++) {
     const info = dayInfo(data, key);
-    const minutes = Math.round(totals.get(key) ?? 0);
+    let minutes = Math.round(totals.get(key) ?? 0);
     const isToday = key === todayKey;
     const parts: XpPart[] = [];
     let hit = false;
+    let reached = false;
     let pending = false;
 
     if (info.rest) {
@@ -163,6 +168,13 @@ export function buildLedger(data: AppData, totals: Map<string, number>, now = Da
       if (extra > 0) parts.push({ kind: 'extra', label: `${extra} extra min`, xp: extra });
       const sb = Math.min(XP.streakCap, XP.streakStep * streak);
       parts.push({ kind: 'streak', label: `${streak}-day streak`, xp: sb });
+    } else if (!isToday && marked.has(key)) {
+      hit = true;
+      reached = true;
+      minutes = info.target;
+      streak += 1;
+      best = Math.max(best, streak);
+      parts.push({ kind: 'reached', label: 'Can’t remember', xp: 0 });
     } else if (isToday) {
       pending = true;
     } else {
@@ -179,6 +191,7 @@ export function buildLedger(data: AppData, totals: Map<string, number>, now = Da
       info,
       minutes,
       hit,
+      reached,
       pending,
       isToday,
       parts,

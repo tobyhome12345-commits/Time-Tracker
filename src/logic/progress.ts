@@ -28,6 +28,7 @@ export function moodLine(mood: Mood, ledger: Ledger, row: LedgerRow, now = Date.
     case 'rest':
       return pick(['Rest day. Get well soon! 💤', 'Taking it easy today. No XP lost 😌']);
     case 'cheer':
+      if (row.reached) return 'We reached the target that day! Can’t remember how, but it counts 🤷';
       return row.isToday ? pick([`Target smashed! +${row.xp} XP 🎉`, 'We did it! I can feel myself burning brighter! 🔥', 'Best. Day. Ever. 🌟']) : `We hit the target that day! +${row.xp} XP 🎉`;
     case 'worried':
       return ledger.atRisk > 0 ? `${fmtDur(toGo)} to go or we lose ${ledger.atRisk} XP tonight! 😰` : `${fmtDur(toGo)} to go to hit today’s target! 😰`;

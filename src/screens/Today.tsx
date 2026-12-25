@@ -238,12 +238,20 @@ function XpStatus({ row, minutes, timerMins, atRisk }: { row?: LedgerRow; minute
       </div>
     );
   }
+  if (row.reached && row.xp === 0) {
+    return (
+      <div className="xp-status">
+        <div className="xp-big">±0 XP</div>
+        <p className="xp-sub">Can’t remember, so no XP won or lost. Streak safe 🔥</p>
+      </div>
+    );
+  }
   if (row.hit) {
     return (
       <div className="xp-status">
         <div className="xp-big xp-gain tnum">+{row.xp} XP</div>
         <ul className="xp-parts">
-          {row.parts.map((p, i) => (
+          {row.parts.filter((p) => p.kind !== 'reached').map((p, i) => (
             <li key={i}>
               <span>{p.kind === 'target' ? '🎯 Target' : p.kind === 'extra' ? '⏱️ Extra time' : p.kind === 'streak' ? '🔥 Streak' : '🏆 Challenge'}</span>
               <b className="tnum">+{p.xp}</b>

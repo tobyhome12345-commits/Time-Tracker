@@ -22,6 +22,7 @@ function XpRow({ r }: { r: LedgerRow }) {
   let detail: string;
   if (r.info.rest) detail = 'No target · streak safe';
   else if (r.pending) detail = `${fmtDur(r.minutes)} of ${fmtDur(r.info.target)} so far`;
+  else if (r.reached) detail = `Reached ${fmtDur(r.info.target)} · can’t remember how`;
   else detail = `${fmtDur(r.minutes)} of ${fmtDur(r.info.target)}`;
   const xpText = r.pending ? 'today' : r.xp > 0 ? `+${r.xp}` : r.xp < 0 ? `${r.xp}` : '±0';
   return (
@@ -35,10 +36,10 @@ function XpRow({ r }: { r: LedgerRow }) {
         </span>
         <span className="xp-row-sub">
           {detail}
-          {r.parts.length > 0 && !r.info.rest && (
+          {r.parts.some((p) => p.xp !== 0) && !r.info.rest && (
             <span className="xp-row-parts">
               {' · '}
-              {r.parts.map((p) => `${p.kind === 'target' ? '🎯' : p.kind === 'extra' ? '⏱️' : p.kind === 'streak' ? '🔥' : p.kind === 'challenge' ? '🏆' : '📉'}${p.xp > 0 ? '+' : ''}${p.xp}`).join(' ')}
+              {r.parts.filter((p) => p.xp !== 0).map((p) => `${p.kind === 'target' ? '🎯' : p.kind === 'extra' ? '⏱️' : p.kind === 'streak' ? '🔥' : p.kind === 'challenge' ? '🏆' : '📉'}${p.xp > 0 ? '+' : ''}${p.xp}`).join(' ')}
             </span>
           )}
         </span>
@@ -121,6 +122,10 @@ export function XpRulesSheet({ onClose }: { onClose: () => void }) {
           </li>
           <li>It only happens at midnight, so you’ve got all day to fix it!</li>
           <li>Lose enough and Sparky can drop a level 🥺</li>
+        </ul>
+        <h3>🤷 Can’t remember?</h3>
+        <ul>
+          <li>Go back to a past day and say you reached your target. No XP won or lost, and your streak keeps going.</li>
         </ul>
         <h3>😴 Rest days</h3>
         <ul>

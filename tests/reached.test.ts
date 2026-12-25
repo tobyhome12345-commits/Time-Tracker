@@ -18,8 +18,27 @@ describe('days reached without remembering what was done', () => {
     expect(rowOn('2026-11-24')).toMatchObject({ hit: false, xp: -60 });
     expect(setReachedDay('2026-11-24', true, NOW)).toBe(true);
     expect(setReachedDay('2026-11-25', true, NOW)).toBe(true);
-    expect(rowOn('2026-11-24')).toMatchObject({ hit: true, minutes: 60, streak: 1, xp: 30 });
-    expect(rowOn('2026-11-25')).toMatchObject({ hit: true, minutes: 120, streak: 2, xp: 35 });
+    expect(rowOn('2026-11-24')).toMatchObject({ hit: true, reached: true, minutes: 60, streak: 1, xp: 0 });
+    expect(rowOn('2026-11-25')).toMatchObject({ hit: true, reached: true, minutes: 120, streak: 2, xp: 0 });
+  });
+
+  it('neither wins nor loses XP, even with some time logged, and never completes a challenge', () => {
+    // Every day of two weeks marked as reached, with a holiday so challenges are open the whole time
+    const days = Array.from({ length: 13 }, (_, i) => `2026-11-${13 + i}`);
+    setState((s) => ({ ...s, trackingSince: '2026-11-13', holidays: [{ id: 'h', name: 'Hols', start: '2026-11-13', end: '2026-11-26' }] }));
+    addEntry({ start: at(24), minutes: 40, source: 'quick' });
+    for (const d of days) setReachedDay(d, true, NOW);
+    const { ledger, wins } = derive(getState(), NOW);
+    expect(ledger.total).toBe(0);
+    expect(ledger.rows.every((r) => r.xp === 0)).toBe(true);
+    expect(wins).toEqual([]);
+    expect(ledger.streak.current).toBe(13);
+  });
+
+  it('gives normal XP again once real logs reach the goal', () => {
+    setReachedDay('2026-11-24', true, NOW);
+    addEntry({ start: at(24), minutes: 70, source: 'quick' });
+    expect(rowOn('2026-11-24')).toMatchObject({ hit: true, reached: false, minutes: 70, xp: 40 });
   });
 
   it('uses the goals you picked for each day type, and follows the day if it becomes a holiday', () => {
