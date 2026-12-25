@@ -114,7 +114,7 @@ export function SettingsScreen() {
 
         <h2 className="section-title">Rest days</h2>
         <section className="card settings-card">
-          <Row icon="😴" title="Two rest days per week" sub="Ill or really busy? Use one from the bottom of the Today screen: no XP lost, streak safe.">
+          <Row icon="😴" title="Two per week, unlimited on holidays" sub="Ill or really busy? Use one from the bottom of the Today screen: no XP lost, streak safe.">
             <span />
           </Row>
         </section>

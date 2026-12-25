@@ -44,7 +44,7 @@ Every change pushed to this repo builds a new version automatically. To update, 
 | Streak bonus | **+5 per streak day** (max +25) |
 | Weekend challenge complete | **+50** |
 | Miss your target | **−1 per minute short** (applied at midnight) |
-| 😴 Rest day (2 per week) | ±0, streak safe |
+| 😴 Rest day (2 per week, unlimited on holidays) | ±0, streak safe |
 | 🤷 "I don't remember what I did" (past days only) | ±0, counts as reaching that day's target, streak keeps going |
 
 XP never goes below 0. Levels (and Sparky's stage, Spark → Supernova 😎) go **up and down**.

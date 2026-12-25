@@ -130,6 +130,7 @@ export function XpRulesSheet({ onClose }: { onClose: () => void }) {
         <h3>😴 Rest days</h3>
         <ul>
           <li>Ill or really busy? Use up to 2 rest days per week: no XP lost, streak safe.</li>
+          <li>On holidays you get as many as you like, and they don’t use up your 2.</li>
         </ul>
         <p className="settings-note">
           Example: {fmtDur(t.weekday + 30)} on a school day with a 3-day streak = 25 + 30 + 15 = +70 XP 🎉

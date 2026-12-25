@@ -200,9 +200,9 @@ export function deleteHoliday(id: string): Holiday | undefined {
   return h;
 }
 
-/** Mark/unmark a rest day. Max REST_DAYS_PER_WEEK per Mon–Sun week: returns false if they're all used. */
+/** Mark/unmark a rest day. Max REST_DAYS_PER_WEEK per Mon–Sun week, unlimited on holidays: returns false if they're all used. */
 export function setRestDay(key: string, on: boolean): boolean {
-  if (on && restDaysLeft(state.restDays, key) === 0) return false;
+  if (on && restDaysLeft(state.restDays, key, state.holidays) === 0) return false;
   setState((s) => {
     const set = new Set(s.restDays);
     if (on) set.add(key);

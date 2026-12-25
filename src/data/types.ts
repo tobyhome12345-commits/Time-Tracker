@@ -52,7 +52,7 @@ export interface AppData {
   /** Sorted oldest → newest. The newest period with from <= day applies to that day. */
   targetHistory: TargetPeriod[];
   holidays: Holiday[];
-  /** dayKeys marked as rest/sick days (max one per Mon–Sun week). */
+  /** dayKeys marked as rest/sick days (max two per Mon–Sun week, unlimited on holidays). */
   restDays: string[];
   /** Past days marked "I reached it but can't remember what I did" (dayKeys). Each counts as that day's target. */
   reachedDays: string[];

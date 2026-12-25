@@ -43,7 +43,7 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
   const reached = !isToday && data.reachedDays.includes(key) ? info.target : 0;
   const unexplained = Math.max(0, reached - (dailyTotals(list).get(key) ?? 0));
   const canReach = !isToday && !info.rest && saved < info.target;
-  const restLeft = restDaysLeft(data.restDays, key);
+  const restLeft = restDaysLeft(data.restDays, key, data.holidays);
   const restUsed = restLeft === 0;
   const canRest = !!row && !info.rest && !row.hit && !restUsed;
 
@@ -176,7 +176,7 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
               } else setRestSheet(true);
             }}
           >
-            {info.rest ? '😴 This is a rest day. Tap to undo' : `🤒 Feeling ill or really busy? Use a rest day (${restLeft} left this week)`}
+            {info.rest ? '😴 This is a rest day. Tap to undo' : `🤒 Feeling ill or really busy? Use a rest day (${restLeft === Infinity ? 'unlimited on holidays 🏖️' : `${restLeft} left this week`})`}
           </button>
         )}
         {row && !info.rest && !row.hit && restUsed && <p className="rest-note">Both rest days used this week.</p>}
@@ -189,7 +189,9 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
             Make <b>{relativeDayName(dayTs).toLowerCase() === 'today' ? 'today' : fmtDayLong(dayTs)}</b> a rest day: you won’t lose any XP and your streak stays safe 💤
           </p>
           <p className="settings-note">
-            You get {REST_DAYS_PER_WEEK} rest days per week (Monday to Sunday), and you have {restLeft} left this week. Use them when you’re ill or really busy.
+            {restLeft === Infinity
+              ? 'It’s a holiday, so you can use as many rest days as you like. They don’t use up your normal weekly ones.'
+              : `You get ${REST_DAYS_PER_WEEK} rest days per week (Monday to Sunday), and you have ${restLeft} left this week. Use them when you’re ill or really busy.`}
           </p>
           <div className="stack" style={{ gap: 10, marginTop: 16 }}>
             <button

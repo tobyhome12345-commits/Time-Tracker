@@ -96,4 +96,12 @@ describe('setRestDay', () => {
     setRestDay('2026-11-24', false);
     expect(setRestDay('2026-11-25', true)).toBe(true);
   });
+
+  it('is unlimited on holidays, without using up the two normal ones', async () => {
+    const { setRestDay } = await import('../src/data/store');
+    // Holiday Mon–Wed, then normal days Thu–Sun in the same week
+    setState(() => ({ ...emptyData('2026-11-23'), holidays: [{ id: 'h', name: 'Hols', start: '2026-11-20', end: '2026-11-25' }] }));
+    for (const d of ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27']) expect(setRestDay(d, true)).toBe(true);
+    expect(setRestDay('2026-11-28', true)).toBe(false);
+  });
 });

@@ -72,18 +72,19 @@ export function activeTotals(data: AppData): Map<string, number> {
   return map;
 }
 
-/** How many rest/sick days you can use per Mon–Sun week. */
+/** How many rest/sick days you can use per Mon–Sun week. Holiday days are unlimited and never use these up. */
 export const REST_DAYS_PER_WEEK = 2;
 
-/** Rest days still available in the Mon–Sun week containing `key` (not counting `key` itself). */
-export function restDaysLeft(restDays: string[], key: string): number {
-  return Math.max(0, REST_DAYS_PER_WEEK - restDaysUsedInWeek(restDays, key).length);
+/** Rest days still available for `key`: Infinity on a holiday, else what's left of its Mon–Sun week (not counting `key` itself). */
+export function restDaysLeft(restDays: string[], key: string, holidays: Holiday[] = []): number {
+  if (holidayOn(holidays, key)) return Infinity;
+  return Math.max(0, REST_DAYS_PER_WEEK - restDaysUsedInWeek(restDays, key, holidays).length);
 }
 
-/** Rest days already used in the Mon–Sun week containing `key` (excluding `key` itself). */
-export function restDaysUsedInWeek(restDays: string[], key: string): string[] {
+/** Non-holiday rest days already used in the Mon–Sun week containing `key` (excluding `key` itself). */
+export function restDaysUsedInWeek(restDays: string[], key: string, holidays: Holiday[] = []): string[] {
   const wk = startOfWeek(keyToTs(key));
-  return restDays.filter((d) => d !== key && startOfWeek(keyToTs(d)) === wk);
+  return restDays.filter((d) => d !== key && startOfWeek(keyToTs(d)) === wk && !holidayOn(holidays, d));
 }
 
 export interface XpPart {
