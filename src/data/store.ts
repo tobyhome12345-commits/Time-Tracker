@@ -212,6 +212,16 @@ export function setRestDay(key: string, on: boolean): boolean {
   return true;
 }
 
+/** Mark a past day as "reached the target, can't remember how" (counts as that day's target). Never today. */
+export function setReachedDay(key: string, on: boolean, now = Date.now()): boolean {
+  if (on && key >= dayKey(now)) return false;
+  setState((s) => {
+    const rest = s.reachedDays.filter((d) => d !== key);
+    return { ...s, reachedDays: on ? [...rest, key].sort() : rest };
+  });
+  return true;
+}
+
 /** Remove unlocks the logs no longer support (after a log was fixed or deleted). */
 export function revokeBadges(ids: string[]) {
   if (!ids.length) return;
@@ -245,6 +255,7 @@ export function importData(incoming: AppData, mode: 'merge' | 'replace') {
       entries,
       holidays: [...holidays.values()].sort((a, b) => (a.start < b.start ? -1 : 1)),
       restDays: [...new Set([...s.restDays, ...incoming.restDays])].sort(),
+      reachedDays: [...new Set([...s.reachedDays, ...incoming.reachedDays])].sort(),
       trackingSince: incoming.trackingSince < s.trackingSince ? incoming.trackingSince : s.trackingSince,
       badges: { ...incoming.badges, ...s.badges },
     };

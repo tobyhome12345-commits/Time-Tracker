@@ -1,12 +1,12 @@
 import { useMemo, useState } from 'react';
 import { ChevronLeft, ChevronRight, Plus, Timer as TimerIcon } from 'lucide-react';
-import { setRestDay, useAppData } from '../data/store';
+import { setReachedDay, setRestDay, useAppData } from '../data/store';
 import type { Entry } from '../data/types';
 import { findCategory, ACTIVE_EMOJI } from '../data/categories';
 import { Ring } from '../components/Ring';
 import { Sheet } from '../components/Sheet';
 import { showToast } from '../components/toast';
-import { addDays, dayKey, entriesOnDay, fmtDayLong, fmtDur, fmtTime, MIN, relativeDayName, startOfDay } from '../logic/time';
+import { addDays, dailyTotals, dayKey, entriesOnDay, fmtDayLong, fmtDur, fmtTime, MIN, relativeDayName, startOfDay } from '../logic/time';
 import { DAY_TYPE_EMOJI, DAY_TYPE_LABEL, dayInfo, REST_DAYS_PER_WEEK, restDaysLeft, type DayInfo, type LedgerRow } from '../logic/xp';
 import { useDerived } from '../logic/useProgress';
 import { LogSheet } from './LogSheet';
@@ -39,6 +39,10 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
   const minutes = saved + timerMins;
 
   const list = useMemo(() => entriesOnDay(data.entries, dayTs).slice().reverse(), [data.entries, dayTs]);
+  // "I reached it but can't remember": past days only. Real logs fill it in, so only the rest is unexplained.
+  const reached = !isToday && data.reachedDays.includes(key) ? info.target : 0;
+  const unexplained = Math.max(0, reached - (dailyTotals(list).get(key) ?? 0));
+  const canReach = !isToday && !info.rest && saved < info.target;
   const restLeft = restDaysLeft(data.restDays, key);
   const restUsed = restLeft === 0;
   const canRest = !!row && !info.rest && !row.hit && !restUsed;
@@ -101,19 +105,64 @@ export function TodayScreen({ dayTs, setDayTs, onOpenPip }: Props) {
           </span>
         </button>
 
+        {canReach && (
+          <button
+            className="btn btn-soft btn-block reach-btn"
+            onClick={() => {
+              tap();
+              if (setReachedDay(key, true)) showToast({ msg: `Counted! You reached ${fmtDur(info.target)} that day 💪`, action: { label: 'Undo', run: () => setReachedDay(key, false) } });
+            }}
+          >
+            <span className="reach-emoji" aria-hidden>
+              🤷
+            </span>
+            <span className="reach-text">
+              I don’t remember what I did
+              <small>but I did reach {fmtDur(info.target)}</small>
+            </span>
+          </button>
+        )}
+
         {isToday && !data.timer && <TimerCard onEdit={(e) => setSheet({ entry: e })} todayMinutes={saved} target={info.target} rest={info.rest} />}
 
         {isToday && <ChallengeCard challenge={challenge} />}
 
         <h2 className="section-title">{isToday ? 'Today’s activity' : 'Activity'}</h2>
-        {list.length === 0 ? (
+        {list.length === 0 && !unexplained ? (
           <div className="card empty">{isToday ? 'Nothing yet. Tap “Log active time” or start the timer! ⚡' : 'Nothing logged. Forgot? Tap “Log active time” to add it for this day.'}</div>
         ) : (
           <ul className="card entry-list" aria-label="Logs">
             {list.map((e) => (
               <EntryRow key={e.id} e={e} onClick={() => setSheet({ entry: e })} />
             ))}
+            {unexplained > 0 && (
+              <li>
+                <div className="entry-row">
+                  <span className="entry-icon" aria-hidden>
+                    🤷
+                  </span>
+                  <span className="entry-main">
+                    <span className="entry-title">Can’t remember</span>
+                    <span className="entry-sub">You said you reached {fmtDur(reached)}</span>
+                  </span>
+                  <span className="entry-dur tnum">{fmtDur(unexplained)}</span>
+                </div>
+              </li>
+            )}
           </ul>
+        )}
+
+        {unexplained > 0 && (
+          <button
+            className="rest-link"
+            onClick={() => {
+              tap();
+              setReachedDay(key, false);
+              showToast({ msg: 'Took that back' });
+            }}
+          >
+            🤷 Marked as reached. Tap to undo
+          </button>
         )}
 
         {row && (info.rest || canRest) && (

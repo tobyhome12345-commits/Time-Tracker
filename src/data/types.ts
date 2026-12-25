@@ -54,6 +54,8 @@ export interface AppData {
   holidays: Holiday[];
   /** dayKeys marked as rest/sick days (max one per Mon–Sun week). */
   restDays: string[];
+  /** Past days marked "I reached it but can't remember what I did" (dayKeys). Each counts as that day's target. */
+  reachedDays: string[];
   /** XP is counted from this day (dayKey). */
   trackingSince: string;
   /** badgeId → unlocked-at epoch ms */
@@ -78,6 +80,7 @@ export function emptyData(today: string): AppData {
     targetHistory: [{ from: today, ...DEFAULT_TARGETS }],
     holidays: [],
     restDays: [],
+    reachedDays: [],
     trackingSince: today,
     badges: {},
   };

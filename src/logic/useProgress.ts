@@ -2,8 +2,8 @@ import { useAppData } from '../data/store';
 import type { AppData } from '../data/types';
 import { evaluateFamilies, type FamilyResult } from './badges';
 import { challengeWins, currentChallenge, type WeekChallenge } from './challenges';
-import { dailyTotals, dayKey } from './time';
-import { buildLedger, type ChallengeWin, type Ledger } from './xp';
+import { dayKey } from './time';
+import { activeTotals, buildLedger, type ChallengeWin, type Ledger } from './xp';
 
 export interface Derived {
   map: Map<string, number>;
@@ -21,7 +21,7 @@ export function derive(data: AppData, now = Date.now()): Derived {
   const day = dayKey(now);
   const hour = new Date(now).getHours(); // moods depend on the time of day
   if (cache && cache.data === data && cache.day === day && cache.hour === hour) return cache.derived;
-  const map = dailyTotals(data.entries);
+  const map = activeTotals(data);
   const wins = challengeWins(data, map, now);
   const ledger = buildLedger(data, map, now, wins);
   let totalMinutes = 0;

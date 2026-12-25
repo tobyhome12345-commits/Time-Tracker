@@ -88,6 +88,8 @@ function normalizeTimer(raw: unknown): RunningTimer | null {
   return t;
 }
 
+const dayKeys = (raw: unknown): string[] => (Array.isArray(raw) ? [...new Set(raw.filter((d): d is string => typeof d === 'string' && DAY.test(d)))].sort() : []);
+
 /** Turn anything (stored blob v1/v2, imported backup) into valid v2 AppData. */
 export function normalizeData(raw: unknown, now = Date.now()): AppData {
   const today = dayKey(now);
@@ -118,7 +120,8 @@ export function normalizeData(raw: unknown, now = Date.now()): AppData {
     settings: normalizeSettings(raw.settings),
     targetHistory: normalizeTargets(raw.targetHistory, trackingSince),
     holidays: normalizeHolidays(raw.holidays),
-    restDays: Array.isArray(raw.restDays) ? [...new Set(raw.restDays.filter((d): d is string => typeof d === 'string' && DAY.test(d)))].sort() : [],
+    restDays: dayKeys(raw.restDays),
+    reachedDays: dayKeys(raw.reachedDays).filter((d) => d < today),
     trackingSince,
     badges: {},
   };

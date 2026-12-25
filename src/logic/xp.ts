@@ -1,7 +1,7 @@
 import type { AppData, Holiday, TargetPeriod, Targets } from '../data/types';
 import { DEFAULT_TARGETS } from '../data/types';
 import { levelInfo, levelOf, type LevelInfo } from './levels';
-import { dayKey, isWeekend, keyToTs, nextKey, startOfWeek } from './time';
+import { dailyTotals, dayKey, isWeekend, keyToTs, nextKey, startOfWeek } from './time';
 
 /* ─────────────────────────────────────────────────────────────────────────────
    XP rules (pure, derived from data every time; nothing here is stored)
@@ -61,6 +61,14 @@ export function dayInfo(ctx: DayCtx, key: string): DayInfo {
     rest: ctx.restDays.includes(key),
     free: type !== 'weekday',
   };
+}
+
+/** Daily totals, where each day marked as reached counts as at least that day's own target (weekday,
+ *  weekend or holiday). Remembering a session later fills the day in instead of counting twice. */
+export function activeTotals(data: AppData): Map<string, number> {
+  const map = dailyTotals(data.entries);
+  for (const key of data.reachedDays) map.set(key, Math.max(map.get(key) ?? 0, dayInfo(data, key).target));
+  return map;
 }
 
 /** How many rest/sick days you can use per Mon–Sun week. */

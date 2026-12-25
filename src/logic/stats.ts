@@ -130,7 +130,8 @@ export interface Insights {
 
 export function insights(entries: Entry[], map: Map<string, number>, ledger: Ledger, rangeDays: number | null, now = Date.now()): Insights {
   const today = startOfDay(now);
-  const first = entries.length ? startOfDay(entries[0].start) : today;
+  // First active day (a day can be active without logs when it was marked as reached)
+  const first = map.size ? keyToTs([...map.keys()].reduce((a, b) => (a < b ? a : b))) : today;
   let from = rangeDays ? addDays(today, -(rangeDays - 1)) : first;
   if (from < first) from = first;
   const to = addDays(today, 1);
